@@ -28,7 +28,6 @@ export default function Verify() {
     <div className="mx-auto max-w-xl px-4 py-14">
       <Card>
         <CardHeader>
-          <p className="eyebrow">Email verification</p>
           <CardTitle as="h1" className="text-2xl">{failed ? 'That link did not work' : 'Confirming your email…'}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4">

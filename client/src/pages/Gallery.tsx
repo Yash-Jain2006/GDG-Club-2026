@@ -12,9 +12,8 @@ export default function Gallery() {
   const eventName = (id: string) => data.events.find((event) => event.id === id)?.name;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <p className="eyebrow">Moments</p>
-      <h1 className="mt-1 font-display text-4xl font-bold">Gallery</h1>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <h1 className="font-display text-4xl font-bold tracking-tight">Gallery</h1>
       {data.gallery.length === 0 ? (
         <p className="brutal-sm mt-8 p-6 text-sm text-muted">Photos from past events will show up here.</p>
       ) : (

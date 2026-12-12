@@ -15,9 +15,8 @@ export default function Events() {
   const planetOf = (id: string) => data.planets.find((planet) => planet.id === id);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <p className="eyebrow">Schedule</p>
-      <h1 className="mt-1 font-display text-4xl font-bold">Events</h1>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <h1 className="font-display text-4xl font-bold tracking-tight">Events</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted">
         Names are public. Anything marked classified is revealed by the club, either by hand or when its countdown ends.
       </p>
@@ -46,7 +45,7 @@ export default function Events() {
         {upcoming.length === 0 ? (
           <p className="brutal-sm p-6 text-sm text-muted">No upcoming events in this view.</p>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={cn('grid gap-6', upcoming.length === 1 ? 'max-w-xl grid-cols-1' : upcoming.length === 2 ? 'md:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3')}>
             {upcoming.map((event) => (
               <EventCard key={event.id} event={event} planet={planetOf(event.planetId)} onRevealed={() => void refresh()} />
             ))}
@@ -57,7 +56,7 @@ export default function Events() {
       {past.length > 0 && (
         <section className="mt-12">
           <h2 className="mb-4 font-display text-2xl font-bold">Past</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={cn('grid gap-6', past.length === 1 ? 'max-w-xl grid-cols-1' : past.length === 2 ? 'md:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3')}>
             {past.map((event) => (
               <EventCard key={event.id} event={event} planet={planetOf(event.planetId)} />
             ))}

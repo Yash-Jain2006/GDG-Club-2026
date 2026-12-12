@@ -5,9 +5,8 @@ export default function Team() {
   if (!data) return null;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <p className="eyebrow">People</p>
-      <h1 className="mt-1 font-display text-4xl font-bold">Team</h1>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <h1 className="font-display text-4xl font-bold tracking-tight">Team</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted">The students who run {data.settings.clubName} at {data.settings.campus}.</p>
 
       {data.team.length === 0 ? (

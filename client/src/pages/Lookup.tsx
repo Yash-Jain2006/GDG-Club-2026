@@ -29,7 +29,6 @@ export default function Lookup() {
     <div className="mx-auto max-w-xl px-4 py-14">
       <Card>
         <CardHeader>
-          <p className="eyebrow">Lost your pass?</p>
           <CardTitle as="h1" className="text-2xl">Find my pass</CardTitle>
         </CardHeader>
         <CardContent>

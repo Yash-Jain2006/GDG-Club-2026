@@ -8,9 +8,8 @@ export default function Announcements() {
   if (!data) return null;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10">
-      <p className="eyebrow">Bulletin</p>
-      <h1 className="mt-1 font-display text-4xl font-bold">Announcements</h1>
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <h1 className="font-display text-4xl font-bold tracking-tight">Announcements</h1>
       {data.announcements.length === 0 ? (
         <p className="brutal-sm mt-8 p-6 text-sm text-muted">There is nothing to report right now.</p>
       ) : (

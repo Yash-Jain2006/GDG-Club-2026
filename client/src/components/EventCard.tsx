@@ -35,6 +35,7 @@ export function LockedRow({ label }: { label: string }) {
 export function EventCard({ event, planet, onRevealed }: EventCardProps) {
   const classified = Object.values(event.reveal).some((shown) => !shown);
   const registration = event.registration;
+  const banner = event.poster || (event.slug === 'llm' && event.reveal.poster ? '/events/llm-behind-the-scenes.jpg' : '');
 
   return (
     <motion.article
@@ -46,6 +47,11 @@ export function EventCard({ event, planet, onRevealed }: EventCardProps) {
     >
       <Tilt className="brutal relative flex h-full flex-col overflow-hidden hover:shadow-card-hover">
         <div className="h-1 w-full" style={{ backgroundColor: planet?.color ?? '#fbbc04' }} />
+        {banner && (
+          <div className="h-36 w-full overflow-hidden border-b border-line bg-white">
+            <img src={banner} alt={event.name} className="size-full object-contain" />
+          </div>
+        )}
         {classified && <span className="scan-sweep" style={{ '--sweep': planet?.color ?? '#fbbc04' } as CSSProperties} aria-hidden="true" />}
         <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center gap-2">

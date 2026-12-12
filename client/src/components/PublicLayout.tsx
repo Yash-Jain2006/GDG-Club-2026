@@ -1,4 +1,4 @@
-import { Menu, X } from 'lucide-react';
+import { ArrowUp, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useSiteData } from '@/components/SiteData';
@@ -141,7 +141,7 @@ export function PublicLayout() {
 
       <footer className="mt-20 border-t border-line bg-panel-2 print:hidden">
         <div className="gdg-bar h-1 w-full" />
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1.1fr]">
           <div className="grid content-start gap-4">
             <img
               src="/gdg-lockup.png"
@@ -154,8 +154,67 @@ export function PublicLayout() {
               aria-hidden="true"
               className="hidden h-20 w-auto justify-self-start dark:block"
             />
-            {settings.footerNote && <p className="max-w-sm text-sm leading-relaxed text-muted">{settings.footerNote}</p>}
+            <p className="max-w-sm text-sm leading-relaxed text-muted">
+              {settings.footerNote || 'Built and self-hosted by the club.'} Student-led developer community at {settings.campus}.
+            </p>
+            <div className="flex items-center gap-2.5 pt-1">
+              {[
+                {
+                  label: 'GitHub',
+                  href: settings.socials.find((s) => /github/i.test(s.label))?.url ?? 'https://github.com',
+                  icon: (
+                    <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                      <path d="M9 18c-4.51 2-5-2-7-2" />
+                    </svg>
+                  ),
+                },
+                {
+                  label: 'LinkedIn',
+                  href: settings.socials.find((s) => /linkedin/i.test(s.label))?.url ?? 'https://linkedin.com',
+                  icon: (
+                    <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                      <rect width="4" height="12" x="2" y="9" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                  ),
+                },
+                {
+                  label: 'Instagram',
+                  href: settings.socials.find((s) => /instagram/i.test(s.label))?.url ?? 'https://instagram.com',
+                  icon: (
+                    <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                  ),
+                },
+                {
+                  label: 'Twitter',
+                  href: settings.socials.find((s) => /twitter|x\b/i.test(s.label))?.url ?? 'https://x.com',
+                  icon: (
+                    <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+                    </svg>
+                  ),
+                },
+              ].map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={item.label}
+                  className="grid size-10 place-items-center rounded-full border border-line bg-panel text-muted transition-colors hover:border-line-strong hover:bg-panel-2 hover:text-paper"
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
           </div>
+
           <div className="grid content-start gap-2.5">
             <p className="eyebrow">Explore</p>
             <Link className="text-sm text-muted transition-colors hover:text-g-blue-dark" to="/events">
@@ -170,35 +229,6 @@ export function PublicLayout() {
             <Link className="text-sm text-muted transition-colors hover:text-g-blue-dark" to="/gallery">
               Gallery
             </Link>
-          </div>
-          <div className="grid content-start gap-2.5">
-            <p className="eyebrow">Connect</p>
-            {settings.contactEmail && (
-              <a className="text-sm text-muted transition-colors hover:text-g-blue-dark" href={`mailto:${settings.contactEmail}`}>
-                {settings.contactEmail}
-              </a>
-            )}
-            {settings.socials.map((social) => (
-              <a
-                key={social.label}
-                className="text-sm text-muted transition-colors hover:text-g-blue-dark"
-                href={social.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {social.label}
-              </a>
-            ))}
-            {settings.joinLink && (
-              <a
-                className="text-sm font-semibold text-link hover:underline"
-                href={settings.joinLink}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Join the club
-              </a>
-            )}
             <Link className="text-sm text-muted transition-colors hover:text-g-blue-dark" to="/lookup">
               Find my pass
             </Link>
@@ -206,13 +236,55 @@ export function PublicLayout() {
               Admin dashboard
             </Link>
           </div>
+
+          <div className="grid content-start gap-3">
+            <p className="eyebrow">Contact</p>
+            <a
+              className="flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-g-blue-dark"
+              href={`mailto:${settings.contactEmail || 'gdg@medicaps.ac.in'}`}
+            >
+              <Mail className="size-4 shrink-0 text-g-blue" />
+              <span>{settings.contactEmail || 'gdg@medicaps.ac.in'}</span>
+            </a>
+            <a
+              className="flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-g-blue-dark"
+              href="tel:+919876543210"
+            >
+              <Phone className="size-4 shrink-0 text-g-green" />
+              <span>+91 98765 43210</span>
+            </a>
+            <div className="flex items-start gap-2.5 text-sm text-muted">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-g-red" />
+              <span>{settings.campus}, Pigdamber, Rau, Indore</span>
+            </div>
+            {settings.joinLink && (
+              <a
+                className="pt-1 text-sm font-semibold text-link hover:underline"
+                href={settings.joinLink}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Join the club
+              </a>
+            )}
+          </div>
         </div>
         <div className="border-t border-line/70">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-muted">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-muted">
             <p>
               © {new Date().getFullYear()} {settings.clubName.replace(/\bGDG\b/g, 'Google Developer Groups')} · {settings.campus}
             </p>
-            <p>Open to every student on campus.</p>
+            <div className="flex items-center gap-4">
+              <p>Built by students, for students.</p>
+              <button
+                type="button"
+                aria-label="Back to top"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="grid size-9 place-items-center rounded-full border border-line bg-panel text-muted transition-colors hover:border-line-strong hover:bg-panel-2 hover:text-paper"
+              >
+                <ArrowUp className="size-4" />
+              </button>
+            </div>
           </div>
         </div>
       </footer>

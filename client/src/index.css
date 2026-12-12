@@ -143,6 +143,15 @@ html.dark {
     @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
   }
 
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Scene tags sit above their planet by default and flip below it when that space is taken. */
   .scene-label {
     transform: translate(-50%, -100%);

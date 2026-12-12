@@ -1,7 +1,7 @@
 import type { PublicEvent } from '@shared/schemas';
-import { ArrowRight, Calendar, Clock, ExternalLink, Lock, MapPin, Megaphone, Pin } from 'lucide-react';
+import { ArrowRight, Calendar, ChevronLeft, ChevronRight, Clock, ExternalLink, Lock, MapPin, Megaphone, Pin } from 'lucide-react';
 import { motion } from 'motion/react';
-import { Fragment, lazy, Suspense, useState } from 'react';
+import { Fragment, lazy, Suspense, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Countdown } from '@/components/Countdown';
 import { LockedRow } from '@/components/EventCard';
@@ -58,7 +58,12 @@ export default function Home() {
   const { data, refresh } = useSiteData();
   const [selectedOrganizer, setSelectedOrganizer] = useState<OrganizerProfile | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<PublicEvent | null>(null);
+  const lineupRef = useRef<HTMLDivElement | null>(null);
   if (!data) return null;
+
+  const scrollLineup = (direction: -1 | 1) => {
+    lineupRef.current?.scrollBy({ left: direction * 320, behavior: 'smooth' });
+  };
 
   const { settings, events, planets, announcements } = data;
   const upcoming = events.filter((event) => event.phase !== 'past');
@@ -187,17 +192,48 @@ export default function Home() {
               Events
             </h2>
           </div>
-          <Button asChild variant="outline" size="sm">
-            <Link to="/events">
-              All events <ArrowRight />
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            {lineup.length > 0 && (
+              <div className="hidden items-center gap-1 sm:flex">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  className="size-8 rounded-full"
+                  aria-label="Scroll events left"
+                  onClick={() => scrollLineup(-1)}
+                >
+                  <ChevronLeft className="size-4" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  className="size-8 rounded-full"
+                  aria-label="Scroll events right"
+                  onClick={() => scrollLineup(1)}
+                >
+                  <ChevronRight className="size-4" />
+                </Button>
+              </div>
+            )}
+            <Button asChild variant="outline" size="sm">
+              <Link to="/events">
+                All events <ArrowRight />
+              </Link>
+            </Button>
+          </div>
         </div>
         {lineup.length === 0 ? (
           <p className="brutal-sm p-6 text-sm text-muted">Nothing is scheduled right now. Watch the bulletin for the next drop.</p>
         ) : (
           <>
-            <div className="flex items-stretch gap-3 overflow-x-auto pb-4 snap-x snap-mandatory" role="list" aria-label="Events lineup">
+            <div
+              ref={lineupRef}
+              className="no-scrollbar flex items-stretch gap-2.5 overflow-x-auto pb-2 snap-x snap-mandatory"
+              role="list"
+              aria-label="Events lineup"
+            >
               {lineup.map((event, index) => {
                 const planet = planetOf(event.planetId);
                 const isClassified = Object.values(event.reveal).some((shown) => !shown);
@@ -209,25 +245,25 @@ export default function Home() {
                       type="button"
                       role="listitem"
                       onClick={() => setSelectedEvent(event)}
-                      className="brutal group flex w-[300px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[340px]"
+                      className="brutal group flex w-[270px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[295px]"
                     >
-                      <div className="relative h-36 w-full overflow-hidden border-b border-line bg-panel-2">
+                      <div className={`relative h-28 w-full overflow-hidden border-b border-line ${banner ? 'bg-white' : 'bg-panel-2'}`}>
                         {banner ? (
                           <img
                             src={banner}
                             alt={event.name}
-                            className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            className="size-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                           />
                         ) : (
-                          <div className="relative flex size-full flex-col justify-between p-4">
+                          <div className="relative flex size-full flex-col justify-between p-3.5">
                             <div
-                              className="pointer-events-none absolute -right-8 -top-8 size-36 rounded-full opacity-25 blur-2xl"
+                              className="pointer-events-none absolute -right-8 -top-8 size-32 rounded-full opacity-25 blur-2xl"
                               style={{ backgroundColor: planet?.color ?? '#4285f4' }}
                               aria-hidden="true"
                             />
                             <div className="flex items-center justify-between">
                               <span
-                                className="inline-block size-3 rounded-full ring-4 ring-white/5"
+                                className="inline-block size-2.5 rounded-full ring-4 ring-white/5"
                                 style={{ backgroundColor: planet?.color ?? '#fbbc04' }}
                                 aria-hidden="true"
                               />
@@ -242,27 +278,27 @@ export default function Home() {
                         )}
                       </div>
 
-                      <div className="flex flex-1 flex-col gap-3 p-5">
-                        <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-1 flex-col gap-2.5 p-4">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <Badge variant="outline">{event.category}</Badge>
                           {event.phase === 'live' && <Badge variant="green">Live</Badge>}
                           {event.phase === 'past' && <Badge variant="muted">Past</Badge>}
                         </div>
 
                         <div>
-                          <h3 className="font-display text-xl font-bold leading-snug group-hover:text-g-blue">{event.name}</h3>
-                          {event.tagline && <p className="mt-1 line-clamp-1 text-xs text-muted">{event.tagline}</p>}
+                          <h3 className="font-display text-lg font-bold leading-snug group-hover:text-g-blue">{event.name}</h3>
+                          {event.tagline && <p className="mt-0.5 line-clamp-1 text-xs text-muted">{event.tagline}</p>}
                         </div>
 
                         {isClassified && event.revealAt ? (
-                          <div className="mt-auto grid gap-1.5 pt-1">
+                          <div className="mt-auto grid gap-1 pt-1">
                             <span className="eyebrow flex items-center gap-2 text-[10px]">
                               <Signal /> Details drop in
                             </span>
                             <Countdown target={event.revealAt} onDone={() => void refresh()} />
                           </div>
                         ) : (
-                          <div className="mt-auto grid gap-1.5 pt-1 text-xs text-muted">
+                          <div className="mt-auto grid gap-1 pt-1 text-xs text-muted">
                             {event.date && (
                               <span className="flex items-center gap-2">
                                 <Calendar className="size-3.5 text-g-blue-dark" />
@@ -278,16 +314,16 @@ export default function Home() {
                           </div>
                         )}
 
-                        <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-link">
+                        <span className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-link">
                           View details <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                         </span>
                       </div>
                     </button>
 
                     {index < lineup.length - 1 && (
-                      <div className="flex shrink-0 items-center justify-center px-1 text-muted/60" aria-hidden="true">
+                      <div className="flex shrink-0 items-center justify-center text-muted/60" aria-hidden="true">
                         <div className="flex items-center">
-                          <span className="h-px w-5 bg-line-strong sm:w-7" />
+                          <span className="h-px w-4 bg-line-strong sm:w-5" />
                           <ArrowRight className="-ml-1 size-4 text-line-strong" />
                         </div>
                       </div>
@@ -306,8 +342,8 @@ export default function Home() {
                   return (
                     <>
                       {banner && (
-                        <div className="h-44 w-full overflow-hidden border-b border-line bg-panel-2">
-                          <img src={banner} alt={selectedEvent.name} className="size-full object-cover" />
+                        <div className="w-full overflow-hidden border-b border-line bg-white">
+                          <img src={banner} alt={selectedEvent.name} className="max-h-56 w-full object-contain" />
                         </div>
                       )}
                       <div className="grid gap-4 p-6">

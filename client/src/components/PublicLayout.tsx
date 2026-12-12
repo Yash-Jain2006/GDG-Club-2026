@@ -157,16 +157,31 @@ export function PublicLayout() {
             {settings.footerNote && <p className="max-w-sm text-sm leading-relaxed text-muted">{settings.footerNote}</p>}
           </div>
           <div className="grid content-start gap-2.5">
+            <p className="eyebrow">Explore</p>
+            <Link className="text-sm text-muted transition-colors hover:text-g-blue-dark" to="/events">
+              Events
+            </Link>
+            <Link className="text-sm text-muted transition-colors hover:text-g-blue-dark" to="/announcements">
+              Announcements
+            </Link>
+            <Link className="text-sm text-muted transition-colors hover:text-g-blue-dark" to="/team">
+              Team
+            </Link>
+            <Link className="text-sm text-muted transition-colors hover:text-g-blue-dark" to="/gallery">
+              Gallery
+            </Link>
+          </div>
+          <div className="grid content-start gap-2.5">
             <p className="eyebrow">Connect</p>
             {settings.contactEmail && (
-              <a className="text-sm text-muted hover:text-g-blue-dark" href={`mailto:${settings.contactEmail}`}>
+              <a className="text-sm text-muted transition-colors hover:text-g-blue-dark" href={`mailto:${settings.contactEmail}`}>
                 {settings.contactEmail}
               </a>
             )}
             {settings.socials.map((social) => (
               <a
                 key={social.label}
-                className="text-sm text-muted hover:text-g-blue-dark"
+                className="text-sm text-muted transition-colors hover:text-g-blue-dark"
                 href={social.url}
                 target="_blank"
                 rel="noreferrer"
@@ -184,14 +199,11 @@ export function PublicLayout() {
                 Join the club
               </a>
             )}
-          </div>
-          <div className="grid content-start gap-2.5">
-            <p className="eyebrow">Organizers</p>
-            <Link className="text-sm text-muted hover:text-g-blue-dark" to="/admin">
-              Admin dashboard
-            </Link>
-            <Link className="text-sm text-muted hover:text-g-blue-dark" to="/lookup">
+            <Link className="text-sm text-muted transition-colors hover:text-g-blue-dark" to="/lookup">
               Find my pass
+            </Link>
+            <Link className="text-sm text-muted transition-colors hover:text-g-blue-dark" to="/admin">
+              Admin dashboard
             </Link>
           </div>
         </div>

@@ -82,7 +82,7 @@ export default function Home() {
 
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <section className="grid items-center gap-8 py-10 lg:grid-cols-[1.02fr_1.1fr] lg:gap-8 lg:py-16">
+      <section className="grid items-center gap-6 pt-4 pb-8 lg:grid-cols-[1.02fr_1.1fr] lg:gap-8 lg:pt-6 lg:pb-12">
         <motion.div
           className="relative"
           initial={{ opacity: 0, y: 16 }}
@@ -145,7 +145,7 @@ export default function Home() {
         </motion.div>
 
         <div
-          className="relative h-[340px] sm:h-[440px] lg:mr-[max(-16rem,min(0px,calc((72rem_-_100vw)/2_-_1rem)))] lg:h-[min(640px,calc(100svh_-_8rem))]"
+          className="relative h-[340px] sm:h-[420px] lg:mr-[max(-16rem,min(0px,calc((72rem_-_100vw)/2_-_1rem)))] lg:h-[min(560px,calc(100svh_-_9rem))]"
           aria-label="Interactive solar system. The planets with events carry a tag."
         >
           <div className="pointer-events-none absolute inset-8 rounded-full bg-g-blue/10 opacity-0 blur-3xl dark:opacity-100" aria-hidden="true" />
@@ -172,37 +172,68 @@ export default function Home() {
         </div>
       </section>
 
-      {settings.showAnnouncements && announcements.length > 0 && (
-        <section className="py-6" aria-labelledby="bulletin">
-          <div className="mb-4 flex items-center gap-2">
-            <Megaphone className="size-5 text-g-blue-dark" />
-            <h2 id="bulletin" className="font-display text-2xl font-bold">
-              Bulletin
-            </h2>
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {announcements.slice(0, 3).map((item) => (
-              <article key={item.id} className="brutal-sm grid gap-2 p-5">
-                <div className="flex items-center gap-2">
-                  {item.pinned && (
-                    <Badge variant="default">
-                      <Pin className="size-3" /> Pinned
-                    </Badge>
-                  )}
-                  <span className="eyebrow text-[10px]">{formatDate(item.publishedAt.slice(0, 10))}</span>
-                </div>
-                <h3 className="font-display text-lg font-bold leading-snug">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-muted">{item.body}</p>
-                {item.link && (
-                  <a className="text-sm font-semibold text-link hover:underline" href={item.link} target="_blank" rel="noreferrer">
-                    {item.linkLabel || 'Open link'}
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
+      {settings.showAnnouncements && announcements.length > 0 && (() => {
+        const visibleAnnouncements = announcements.slice(0, 3);
+        const gridCols =
+          visibleAnnouncements.length === 1
+            ? 'grid-cols-1'
+            : visibleAnnouncements.length === 2
+              ? 'md:grid-cols-2'
+              : 'md:grid-cols-3';
+
+        return (
+          <section className="py-8" aria-labelledby="bulletin">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="eyebrow">Updates</p>
+                <h2 id="bulletin" className="mt-0.5 flex items-center gap-2 font-display text-2xl font-bold sm:text-3xl">
+                  <Megaphone className="size-5 text-g-blue-dark" />
+                  Bulletin
+                </h2>
+              </div>
+              <Button asChild variant="outline" size="sm">
+                <Link to="/announcements">
+                  All updates <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+            <div className={`grid gap-4 ${gridCols}`}>
+              {visibleAnnouncements.map((item) => (
+                <article
+                  key={item.id}
+                  className="brutal-sm flex flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <div className={`h-1 w-full ${item.pinned ? 'bg-g-blue' : 'bg-line-strong'}`} />
+                  <div className="flex flex-1 flex-col gap-2.5 p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      {item.pinned ? (
+                        <Badge variant="default">
+                          <Pin className="size-3" /> Pinned
+                        </Badge>
+                      ) : (
+                        <span className="eyebrow text-[10px] text-g-blue-dark">Announcement</span>
+                      )}
+                      <span className="eyebrow text-[10px]">{formatDate(item.publishedAt.slice(0, 10))}</span>
+                    </div>
+                    <h3 className="font-display text-lg font-bold leading-snug">{item.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted">{item.body}</p>
+                    {item.link && (
+                      <a
+                        className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-semibold text-link hover:underline"
+                        href={item.link}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {item.linkLabel || 'Open link'} <ExternalLink className="size-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
 
       <section className="py-10" aria-labelledby="incoming">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -460,31 +491,53 @@ export default function Home() {
       </section>
 
       <section className="py-10" aria-labelledby="about">
-        <div className="brutal grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.4fr_1fr]">
-          <div>
-            <p className="eyebrow">About</p>
-            <h2 id="about" className="mt-1 font-display text-3xl font-bold">
-              {settings.tagline}
-            </h2>
-            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted sm:text-base">{settings.about}</p>
-            {settings.joinLink && (
-              <Button asChild variant="outline" className="mt-6">
-                <a href={settings.joinLink} target="_blank" rel="noreferrer">
-                  Join the club
-                </a>
-              </Button>
-            )}
-          </div>
-          <div className="grid content-start gap-4">
-            <p className="eyebrow">How reveals work</p>
-            <ol className="grid gap-3 text-sm leading-relaxed text-muted">
-              {STEPS.map((step, index) => (
-                <li key={step} className="flex gap-3">
-                  <span className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold ${STEP_TONES[index]}`}>{index + 1}</span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
+        <div className="brutal relative overflow-hidden">
+          <div className="gdg-bar h-1 w-full" />
+          <div
+            className="pointer-events-none absolute -left-16 -top-16 size-56 rounded-full bg-g-blue/10 blur-3xl"
+            aria-hidden="true"
+          />
+          <div className="relative grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+            <div className="flex flex-col items-start">
+              <p className="eyebrow">About the chapter</p>
+              <h2 id="about" className="mt-1.5 font-display text-3xl font-bold tracking-tight">
+                {settings.tagline}
+              </h2>
+              <p className="mt-3 max-w-xl whitespace-pre-line text-sm leading-relaxed text-muted sm:text-base">{settings.about}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button asChild size="sm">
+                  <Link to="/events">
+                    Explore events <ArrowRight />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/team">Meet the team</Link>
+                </Button>
+                {settings.joinLink && (
+                  <Button asChild variant="outline" size="sm">
+                    <a href={settings.joinLink} target="_blank" rel="noreferrer">
+                      Join the club <ExternalLink />
+                    </a>
+                  </Button>
+                )}
+              </div>
+            </div>
+            <div className="grid content-start gap-3">
+              <p className="eyebrow">How reveals work</p>
+              <ol className="grid gap-2.5 text-sm leading-relaxed text-muted">
+                {STEPS.map((step, index) => (
+                  <li
+                    key={step}
+                    className="flex items-start gap-3 rounded-xl border border-line/70 bg-panel-2/70 px-3.5 py-2.5"
+                  >
+                    <span className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold ${STEP_TONES[index]}`}>
+                      {index + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>

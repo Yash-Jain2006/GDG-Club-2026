@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --font-weight-bold: 600;
+
+  --color-canvas: #fbfbfc;
+  --color-panel: #ffffff;
+  --color-panel-2: #f5f6f8;
+  --color-line: #e3e6ea;
+  --color-line-strong: #bdc1c6;
+  --color-fill: #e8eaed;
+  --color-paper: #202124;
+  --color-muted: #5f6368;
+
+  --color-action: #1a73e8;
+  --color-action-hover: #1557b0;
+  --color-link: #1967d2;
+
+  --color-g-blue: #4285f4;
+  --color-g-blue-dark: #1967d2;
+  --color-g-blue-soft: #e8f0fe;
+  --color-g-blue-solid: #1967d2;
+  --color-g-blue-solid-hover: #1557b0;
+  --color-g-red: #ea4335;
+  --color-g-red-dark: #c5221f;
+  --color-g-red-soft: #fce8e6;
+  --color-g-red-solid: #c5221f;
+  --color-g-red-solid-hover: #a50e0e;
+  --color-g-yellow: #fbbc04;
+  --color-g-yellow-dark: #9a5b00;
+  --color-g-yellow-soft: #fef7e0;
+  --color-g-green: #34a853;
+  --color-g-green-dark: #137333;
+  --color-g-green-soft: #e6f4ea;
+  --color-g-green-solid: #137333;
+  --color-g-green-solid-hover: #0d5327;
+
+  --shadow-card: 0 1px 1px rgba(60, 64, 67, 0.04), 0 2px 6px rgba(60, 64, 67, 0.05), 0 14px 30px -14px rgba(60, 64, 67, 0.14);
+  --shadow-card-hover: 0 2px 4px rgba(60, 64, 67, 0.05), 0 12px 24px -10px rgba(60, 64, 67, 0.14), 0 30px 60px -24px rgba(60, 64, 67, 0.22);
+  --shadow-pop: 0 2px 6px rgba(60, 64, 67, 0.08), 0 16px 40px -12px rgba(60, 64, 67, 0.24);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --color-canvas: #131417;
+  --color-panel: #1c1e22;
+  --color-panel-2: #25282e;
+  --color-line: #30343a;
+  --color-line-strong: #474c55;
+  --color-fill: #2b2f36;
+  --color-paper: #e8eaed;
+  --color-muted: #9aa0a6;
+
+  --color-action: #1a73e8;
+  --color-action-hover: #1f6fe0;
+  --color-link: #8ab4f8;
+
+  --color-g-blue-dark: #8ab4f8;
+  --color-g-blue-soft: #1a2a44;
+  --color-g-red-dark: #f28b82;
+  --color-g-red-soft: #3d211f;
+  --color-g-yellow-dark: #fdd663;
+  --color-g-yellow-soft: #3b3013;
+  --color-g-green-dark: #81c995;
+  --color-g-green-soft: #173322;
+
+  --shadow-card: 0 1px 1px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.3), 0 14px 30px -14px rgba(0, 0, 0, 0.7);
+  --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 24px -10px rgba(0, 0, 0, 0.6), 0 30px 60px -24px rgba(0, 0, 0, 0.8);
+  --shadow-pop: 0 2px 6px rgba(0, 0, 0, 0.4), 0 16px 40px -12px rgba(0, 0, 0, 0.7);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply min-h-screen bg-canvas font-sans text-paper antialiased;
+    background-image: radial-gradient(ellipse 90% 45% at 50% 0%, rgba(66, 133, 244, 0.05), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  html.dark body {
+    background-image: radial-gradient(ellipse 90% 50% at 50% 0%, rgba(66, 133, 244, 0.12), transparent 70%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-g-blue-soft);
+    color: var(--color-g-blue-dark);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .brutal {
+    @apply rounded-[20px] border border-line bg-panel shadow-card;
+  }
+
+  .brutal-sm {
+    @apply rounded-2xl border border-line bg-panel shadow-[0_1px_2px_rgba(60,64,67,0.06)];
+  }
+
+  .gdg-bar {
+    background: linear-gradient(
+      90deg,
+      var(--color-g-blue) 0 25%,
+      var(--color-g-red) 25% 50%,
+      var(--color-g-yellow) 50% 75%,
+      var(--color-g-green) 75% 100%
+    );
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
+  }
+
+  /* Scene tags sit above their planet by default and flip below it when that space is taken. */
+  .scene-label {
+    transform: translate(-50%, -100%);
+    padding-bottom: 4px;
+  }
+
+  .scene-label[data-side='below'] {
+    transform: translate(-50%, 0);
+    padding-bottom: 0;
+    padding-top: 4px;
+  }
+
+  /* Offset slots: the tag starts or ends beside its planet instead of sitting over it. */
+  .scene-label[data-side='above'][data-align='start'] {
+    transform: translate(-8px, -100%);
+  }
+
+  .scene-label[data-side='above'][data-align='end'] {
+    transform: translate(calc(-100% + 8px), -100%);
+  }
+
+  .scene-label[data-side='below'][data-align='start'] {
+    transform: translate(-8px, 0);
+  }
+
+  .scene-label[data-side='below'][data-align='end'] {
+    transform: translate(calc(-100% + 8px), 0);
+  }
+
+  /* Classified details read as redacted tape. The blocks shimmer in a slow wave, like a signal trying to come through. */
+  .redacted {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-fill);
+  }
+
+  .redacted::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 15%, color-mix(in oklab, var(--color-paper) 18%, transparent) 50%, transparent 85%);
+    transform: translateX(-100%);
+    animation: redacted-sweep 2.2s ease-in-out infinite;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  /* A slow pass of light across a classified card. */
+  .scan-sweep {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 38%, color-mix(in oklab, var(--sweep, #fbbc04) 16%, transparent) 50%, transparent 62%);
+    transform: translateX(-100%);
+    animation: scan-sweep 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* Details that have just been unlocked settle in from a blur. */
+  .decode-in {
+    animation: decode-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .tick {
+    animation: tick 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .tilt-stage {
+    perspective: 1100px;
+  }
+
+  .tilt-card {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition:
+      transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 240ms ease;
+    will-change: transform;
+  }
+}
+
+@keyframes redacted-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes scan-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes decode-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes tick {
+  from {
+    opacity: 0.45;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

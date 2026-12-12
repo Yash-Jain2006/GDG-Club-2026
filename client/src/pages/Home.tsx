@@ -184,13 +184,10 @@ export default function Home() {
         return (
           <section className="py-8" aria-labelledby="bulletin">
             <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <p className="eyebrow">Updates</p>
-                <h2 id="bulletin" className="mt-0.5 flex items-center gap-2 font-display text-2xl font-bold sm:text-3xl">
-                  <Megaphone className="size-5 text-g-blue-dark" />
-                  Bulletin
-                </h2>
-              </div>
+              <h2 id="bulletin" className="flex items-center gap-2.5 font-display text-2xl font-bold sm:text-3xl">
+                <Megaphone className="size-5 text-g-blue-dark" />
+                Bulletin
+              </h2>
               <Button asChild variant="outline" size="sm">
                 <Link to="/announcements">
                   All updates <ArrowRight />
@@ -237,12 +234,9 @@ export default function Home() {
 
       <section className="py-10" aria-labelledby="incoming">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="eyebrow">Lineup</p>
-            <h2 id="incoming" className="font-display text-3xl font-bold">
-              Events
-            </h2>
-          </div>
+          <h2 id="incoming" className="font-display text-3xl font-bold tracking-tight">
+            Events
+          </h2>
           <div className="flex items-center gap-2">
             {lineup.length > 0 && (
               <div className="hidden items-center gap-1 sm:flex">
@@ -296,9 +290,9 @@ export default function Home() {
                       type="button"
                       role="listitem"
                       onClick={() => setSelectedEvent(event)}
-                      className="brutal group flex w-[295px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[325px]"
+                      className="brutal group flex w-[300px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[340px] lg:w-[372px]"
                     >
-                      <div className={`relative h-32 w-full overflow-hidden border-b border-line ${banner ? 'bg-white' : 'bg-panel-2'}`}>
+                      <div className={`relative h-36 w-full overflow-hidden border-b border-line ${banner ? 'bg-white' : 'bg-panel-2'}`}>
                         {banner ? (
                           <img
                             src={banner}
@@ -499,8 +493,7 @@ export default function Home() {
           />
           <div className="relative grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:items-center">
             <div className="flex flex-col items-start">
-              <p className="eyebrow">About the chapter</p>
-              <h2 id="about" className="mt-1.5 font-display text-3xl font-bold tracking-tight">
+              <h2 id="about" className="font-display text-3xl font-bold tracking-tight">
                 {settings.tagline}
               </h2>
               <p className="mt-3 max-w-xl whitespace-pre-line text-sm leading-relaxed text-muted sm:text-base">
@@ -549,8 +542,7 @@ export default function Home() {
 
       <section className="py-12" aria-labelledby="organizers">
         <div className="mb-8 text-center">
-          <p className="eyebrow">People</p>
-          <h2 id="organizers" className="mt-1 font-display text-3xl font-bold tracking-tight">
+          <h2 id="organizers" className="font-display text-3xl font-bold tracking-tight">
             Organizers
           </h2>
         </div>

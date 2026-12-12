@@ -396,7 +396,7 @@ export default function Home() {
                                 <Countdown target={selectedEvent.revealAt} onDone={() => void refresh()} />
                               </div>
                             )}
-                            <div className="grid gap-1.5">
+                            <div className="grid grid-cols-2 gap-2">
                               {!selectedEvent.reveal.date && <LockedRow label="Date" />}
                               {!selectedEvent.reveal.time && <LockedRow label="Time" />}
                               {!selectedEvent.reveal.venue && <LockedRow label="Venue" />}

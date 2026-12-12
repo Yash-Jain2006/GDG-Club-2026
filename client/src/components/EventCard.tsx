@@ -18,15 +18,15 @@ interface EventCardProps {
 
 export function LockedRow({ label }: { label: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-dashed border-line px-3 py-2">
-      <span className="eyebrow w-14 shrink-0">{label}</span>
-      <span className="flex min-w-0 flex-1 items-center gap-1.5" aria-hidden="true">
-        <span className="redacted h-2.5 max-w-16 flex-1 rounded-full" />
-        <span className="redacted h-2.5 max-w-10 flex-1 rounded-full [--delay:140ms]" />
-        <span className="redacted h-2.5 max-w-24 flex-1 rounded-full [--delay:280ms]" />
+    <div className="flex items-center justify-between gap-2 rounded-xl border border-dashed border-line px-2.5 py-2">
+      <span className="eyebrow shrink-0 text-[10px]">{label}</span>
+      <span className="flex min-w-0 flex-1 items-center gap-1" aria-hidden="true">
+        <span className="redacted h-2 flex-1 rounded-full" />
+        <span className="redacted h-2 max-w-6 flex-1 rounded-full [--delay:140ms]" />
       </span>
-      <span className="flex shrink-0 items-center gap-1.5 text-[11px] font-semibold text-muted">
-        <Lock className="size-3 text-g-yellow-dark" /> Classified
+      <span className="flex shrink-0 items-center gap-1 text-[10px] font-semibold text-muted" title="Classified">
+        <Lock className="size-3 text-g-yellow-dark" />
+        <span className="hidden sm:inline">Locked</span>
       </span>
     </div>
   );
@@ -74,7 +74,7 @@ export function EventCard({ event, planet, onRevealed }: EventCardProps) {
                   <Countdown target={event.revealAt} onDone={onRevealed} />
                 </div>
               )}
-              <div className="grid gap-1.5">
+              <div className="grid grid-cols-2 gap-2">
                 {!event.reveal.date && <LockedRow label="Date" />}
                 {!event.reveal.time && <LockedRow label="Time" />}
                 {!event.reveal.venue && <LockedRow label="Venue" />}

@@ -199,7 +199,7 @@ describe('production build', () => {
     expect(deepLink.status).toBe(200);
     expect(await deepLink.text()).toContain('<div id="root">');
 
-    const bootstrap = await (await fetch(`${base}/api/bootstrap`)).json();
+    const bootstrap = (await (await fetch(`${base}/api/bootstrap`)).json()) as { events: { slug: string }[] };
     expect(bootstrap.events.map((event: { slug: string }) => event.slug)).toContain('hackathon');
     expect(JSON.stringify(bootstrap)).not.toContain('Main Block');
 

@@ -206,7 +206,7 @@ describe('registration', () => {
     expect((await register(visitor, token, student(closed.id, 'one@student.test'))).body.error.code).toBe('REGISTRATION_CLOSED');
     expect((await register(visitor, token, student(hidden.id, 'one@student.test'))).body.error.code).toBe('REGISTRATION_CLOSED');
     expect((await register(visitor, token, student('no-such-event', 'one@student.test'))).body.error.code).toBe('EVENT_NOT_FOUND');
-    expect((await register(visitor, token, { eventId: strict.id, fullName: 'x', email: 'not-an-email' })).body.error.code).toBe('VALIDATION_ERROR');
+    expect((await register(visitor, token, student(strict.id, 'not-an-email', { fullName: 'x' }))).body.error.code).toBe('VALIDATION_ERROR');
 
     await register(
       visitor,

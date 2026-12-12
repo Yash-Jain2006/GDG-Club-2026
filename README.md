@@ -1,10 +1,10 @@
-# GDG Club 2026 (GDG Techverse)
+# GDG On Campaus Medicaps University (GDG OC MU)
 
-Full-stack web application for **GDG Techverse**, built with React, Vite, Tailwind CSS, Three.js (`@react-three/fiber`), Express, SQLite (`better-sqlite3`), and TypeScript.
+Full-stack web application for **GDG On Campaus Medicaps University (GDG OC MU)**, built with React, Vite, Tailwind CSS, Express, SQLite (`better-sqlite3`), and TypeScript.
 
 ## Project Structure
 
-```
+```text
 ├── client/          # React + Vite frontend
 │   ├── public/      # Static assets (logos, favicon, theme script)
 │   └── src/
@@ -29,15 +29,20 @@ Full-stack web application for **GDG Techverse**, built with React, Vite, Tailwi
 ## Getting Started
 
 1. Install dependencies:
+
    ```bash
    npm ci
    ```
+
 2. Configure environment variables:
+
    ```bash
    cp .env.example .env
    ```
+
    Set `SESSION_SECRET`, `TICKET_SECRET`, and admin/SMTP settings as needed (see `.env.example`).
 3. Start development servers (API + Vite client):
+
    ```bash
    npm run dev
    ```

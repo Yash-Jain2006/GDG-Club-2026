@@ -245,9 +245,9 @@ export default function Home() {
                       type="button"
                       role="listitem"
                       onClick={() => setSelectedEvent(event)}
-                      className="brutal group flex w-[270px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[295px]"
+                      className="brutal group flex w-[295px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[325px]"
                     >
-                      <div className={`relative h-28 w-full overflow-hidden border-b border-line ${banner ? 'bg-white' : 'bg-panel-2'}`}>
+                      <div className={`relative h-32 w-full overflow-hidden border-b border-line ${banner ? 'bg-white' : 'bg-panel-2'}`}>
                         {banner ? (
                           <img
                             src={banner}
@@ -278,7 +278,7 @@ export default function Home() {
                         )}
                       </div>
 
-                      <div className="flex flex-1 flex-col gap-2.5 p-4">
+                      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <Badge variant="outline">{event.category}</Badge>
                           {event.phase === 'live' && <Badge variant="green">Live</Badge>}
@@ -321,10 +321,10 @@ export default function Home() {
                     </button>
 
                     {index < lineup.length - 1 && (
-                      <div className="flex shrink-0 items-center justify-center text-muted/60" aria-hidden="true">
+                      <div className="flex shrink-0 items-center justify-center px-0.5" aria-hidden="true">
                         <div className="flex items-center">
-                          <span className="h-px w-4 bg-line-strong sm:w-5" />
-                          <ArrowRight className="-ml-1 size-4 text-line-strong" />
+                          <span className="h-[2px] w-4 rounded-full bg-paper/35 sm:w-6" />
+                          <ArrowRight className="-ml-1.5 size-5 stroke-[2.25] text-paper/75" />
                         </div>
                       </div>
                     )}

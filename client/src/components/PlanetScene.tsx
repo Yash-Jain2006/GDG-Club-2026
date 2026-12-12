@@ -1,3 +1,4 @@
+import { OrbitControls } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import type { Planet, PublicEvent } from '@shared/schemas';
 import { Check } from 'lucide-react';
@@ -29,7 +30,10 @@ const UP_Y = Math.cos(ELEVATION);
 const UP_Z = -Math.sin(ELEVATION);
 const SUN_RADIUS = 1.45;
 const SUN_HALO = 5.6;
-const STAR_COUNT = 230;
+const STAR_COUNT = 900;
+const ASTEROID_COUNT = 360;
+const ROGUE_ASTEROID_COUNT = 12;
+const SHOOTING_STAR_COUNT = 6;
 const LABEL_GAP = 4;
 const TRAIL_SPREAD = (56 * Math.PI) / 180;
 
@@ -50,8 +54,8 @@ const HALO_OUTER: Record<'light' | 'dark', [number, number, number]> = { light: 
 // The sun lights the side that faces it. A strong fill keeps the far side at about a third of that, so a planet in front of
 // the sun still shows its own colour. The falloff is gentler than the inverse-square law so the outer planets stay readable.
 const LOOK = {
-  light: { orbit: '#5f6368', orbitOpacity: 0.24, ambient: 1.05, sun: 3.3, rim: 0.5, ring: '#c8b68a', trail: 0.42 },
-  dark: { orbit: '#c4cad6', orbitOpacity: 0.34, ambient: 0.95, sun: 3.3, rim: 0.85, ring: '#e6d8b0', trail: 0.6 },
+  light: { orbit: '#5f6368', orbitOpacity: 0.24, ambient: 0.85, sun: 3.6, rim: 0.55, ring: '#c8b68a', trail: 0.42 },
+  dark: { orbit: '#c4cad6', orbitOpacity: 0.32, ambient: 0.34, sun: 4.6, rim: 1.15, ring: '#e6d8b0', trail: 0.6 },
 };
 
 const RIBBON_VERT = /* glsl */ `
@@ -228,26 +232,26 @@ const SKY_VERT = /* glsl */ `
   attribute float aSize;
   attribute float aAlpha;
   attribute float aPhase;
+  attribute vec3 aColor;
   uniform float uPixelRatio;
   uniform float uTime;
   varying float vAlpha;
-  varying vec2 vNdc;
+  varying vec3 vColor;
   void main() {
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    vNdc = gl_Position.xy / gl_Position.w;
-    float twinkle = 0.84 + 0.16 * sin(uTime * (0.5 + fract(aPhase) * 0.9) + aPhase * 6.2831853);
+    float twinkle = 0.78 + 0.22 * sin(uTime * (0.7 + fract(aPhase) * 1.1) + aPhase * 6.2831853);
     vAlpha = aAlpha * twinkle;
+    vColor = aColor;
     gl_PointSize = aSize * uPixelRatio;
   }
 `;
 
 const SKY_FRAG = /* glsl */ `
   varying float vAlpha;
-  varying vec2 vNdc;
+  varying vec3 vColor;
   void main() {
     float core = 1.0 - smoothstep(0.0, 1.0, length(gl_PointCoord - 0.5) * 2.0);
-    float vignette = 1.0 - smoothstep(0.5, 1.0, length(vNdc));
-    gl_FragColor = vec4(vec3(1.0), core * core * vAlpha * vignette);
+    gl_FragColor = vec4(vColor, core * core * vAlpha);
     #include <colorspace_fragment>
   }
 `;
@@ -509,19 +513,32 @@ function Starfield({ animate }: { animate: boolean }) {
       const sizes: number[] = [];
       const alphas: number[] = [];
       const phases: number[] = [];
-      const spread = Math.tan((FOV / 2) * (Math.PI / 180)) * 1.15;
+      const colors: number[] = [];
+      const palette = [
+        new THREE.Color('#ffffff'),
+        new THREE.Color('#cfe4ff'),
+        new THREE.Color('#ffe7c2'),
+        new THREE.Color('#ffd3a8'),
+      ];
       for (let index = 0; index < STAR_COUNT; index += 1) {
-        const brightness = random() ** 2.2;
-        positions.push((random() * 2 - 1) * spread, (random() * 2 - 1) * spread, -80);
-        sizes.push(1.1 + brightness * 1.5 + random() * 0.5);
-        alphas.push(0.22 + brightness * 0.68);
+        const brightness = random() ** 2.1;
+        const u = random() * 2 - 1;
+        const theta = random() * Math.PI * 2;
+        const radius = 55 + random() * 55;
+        const s = Math.sqrt(1 - u * u);
+        positions.push(radius * s * Math.cos(theta), radius * u, radius * s * Math.sin(theta));
+        sizes.push(1.2 + brightness * 2.1 + random() * 0.6);
+        alphas.push(0.25 + brightness * 0.72);
         phases.push(random());
+        const tint = palette[Math.floor(random() * palette.length)];
+        colors.push(tint.r, tint.g, tint.b);
       }
       const built = new THREE.BufferGeometry();
       built.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
       built.setAttribute('aSize', new THREE.Float32BufferAttribute(sizes, 1));
       built.setAttribute('aAlpha', new THREE.Float32BufferAttribute(alphas, 1));
       built.setAttribute('aPhase', new THREE.Float32BufferAttribute(phases, 1));
+      built.setAttribute('aColor', new THREE.Float32BufferAttribute(colors, 3));
       return built;
     }, []),
   );
@@ -539,16 +556,221 @@ function Starfield({ animate }: { animate: boolean }) {
     ),
   );
 
-  useFrame(({ camera, viewport }, delta) => {
-    group.current?.position.copy(camera.position);
-    group.current?.quaternion.copy(camera.quaternion);
+  useFrame(({ viewport }, delta) => {
     material.uniforms.uPixelRatio.value = viewport.dpr;
-    if (animate) material.uniforms.uTime.value += Math.min(delta, 0.1);
+    if (animate) {
+      const step = Math.min(delta, 0.1);
+      material.uniforms.uTime.value += step;
+      if (group.current) group.current.rotation.y += step * 0.004;
+    }
   });
 
   return (
     <group ref={group}>
-      <points geometry={geometry} material={material} frustumCulled={false} renderOrder={-1} />
+      <points geometry={geometry} material={material} frustumCulled={false} renderOrder={-2} />
+    </group>
+  );
+}
+
+// Main asteroid belt orbiting between Mars (6.2) and Jupiter (8.8), rendered in a single instanced draw call.
+function AsteroidBelt({ time, dark }: { time: Time; dark: boolean }) {
+  const mesh = useRef<THREE.InstancedMesh>(null);
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const geometry = useDisposable(useMemo(() => new THREE.DodecahedronGeometry(1, 0), []));
+  const material = useDisposable(
+    useMemo(
+      () =>
+        new THREE.MeshStandardMaterial({
+          roughness: 0.92,
+          metalness: 0.14,
+          flatShading: true,
+        }),
+      [],
+    ),
+  );
+
+  const rocks = useMemo(() => {
+    const random = seeded(40961);
+    const tones = dark
+      ? ['#9c9186', '#7d746c', '#b3a79a', '#635c55']
+      : ['#7c7369', '#615952', '#8f8479', '#524b45'];
+    return Array.from({ length: ASTEROID_COUNT }, () => {
+      const radius = 6.95 + random() * 1.15;
+      const angle = random() * Math.PI * 2;
+      const y = (random() - 0.5) * 0.48;
+      const base = 0.026 + random() ** 2.2 * 0.055;
+      return {
+        radius,
+        angle,
+        y,
+        speed: 0.052 + (7.5 / radius) * 0.032,
+        sx: base * (0.7 + random() * 0.8),
+        sy: base * (0.65 + random() * 0.75),
+        sz: base * (0.7 + random() * 0.8),
+        rx: random() * Math.PI * 2,
+        ry: random() * Math.PI * 2,
+        spinX: (random() - 0.5) * 1.4,
+        spinY: (random() - 0.5) * 1.4,
+        color: new THREE.Color(tones[Math.floor(random() * tones.length)]),
+      };
+    });
+  }, [dark]);
+
+  useEffect(() => {
+    const target = mesh.current;
+    if (!target) return;
+    rocks.forEach((rock, index) => target.setColorAt(index, rock.color));
+    if (target.instanceColor) target.instanceColor.needsUpdate = true;
+  }, [rocks]);
+
+  useFrame(() => {
+    const target = mesh.current;
+    if (!target) return;
+    const t = time.current;
+    for (let i = 0; i < rocks.length; i += 1) {
+      const r = rocks[i];
+      const a = r.angle + t * r.speed;
+      dummy.position.set(Math.cos(a) * r.radius, r.y, -Math.sin(a) * r.radius);
+      dummy.rotation.set(r.rx + t * r.spinX, r.ry + t * r.spinY, 0);
+      dummy.scale.set(r.sx, r.sy, r.sz);
+      dummy.updateMatrix();
+      target.setMatrixAt(i, dummy.matrix);
+    }
+    target.instanceMatrix.needsUpdate = true;
+  });
+
+  return <instancedMesh ref={mesh} args={[geometry, material, ASTEROID_COUNT]} frustumCulled={false} />;
+}
+
+// Larger, inclined rogue asteroids drifting through the mid and outer system.
+function RogueAsteroids({ time, dark }: { time: Time; dark: boolean }) {
+  const mesh = useRef<THREE.InstancedMesh>(null);
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const geometry = useDisposable(useMemo(() => new THREE.IcosahedronGeometry(1, 0), []));
+  const material = useDisposable(
+    useMemo(
+      () =>
+        new THREE.MeshStandardMaterial({
+          roughness: 0.88,
+          metalness: 0.18,
+          flatShading: true,
+        }),
+      [],
+    ),
+  );
+
+  const rogues = useMemo(() => {
+    const random = seeded(88213);
+    const tone = new THREE.Color(dark ? '#aba093' : '#6c6359');
+    return Array.from({ length: ROGUE_ASTEROID_COUNT }, () => {
+      const radius = 8.4 + random() * 4.8;
+      const base = 0.08 + random() * 0.07;
+      return {
+        radius,
+        angle: random() * Math.PI * 2,
+        inclination: (random() - 0.5) * 0.34,
+        speed: 0.032 + random() * 0.03,
+        sx: base * (0.8 + random() * 0.7),
+        sy: base * (0.7 + random() * 0.6),
+        sz: base * (0.8 + random() * 0.7),
+        spinX: (random() - 0.5) * 1.1,
+        spinY: (random() - 0.5) * 1.1,
+        color: tone.clone().offsetHSL(0, 0, (random() - 0.5) * 0.12),
+      };
+    });
+  }, [dark]);
+
+  useEffect(() => {
+    const target = mesh.current;
+    if (!target) return;
+    rogues.forEach((rock, index) => target.setColorAt(index, rock.color));
+    if (target.instanceColor) target.instanceColor.needsUpdate = true;
+  }, [rogues]);
+
+  useFrame(() => {
+    const target = mesh.current;
+    if (!target) return;
+    const t = time.current;
+    for (let i = 0; i < rogues.length; i += 1) {
+      const r = rogues[i];
+      const a = r.angle + t * r.speed;
+      const x = Math.cos(a) * r.radius;
+      const z = -Math.sin(a) * r.radius;
+      dummy.position.set(x, Math.sin(a * 1.5) * r.radius * Math.sin(r.inclination), z);
+      dummy.rotation.set(t * r.spinX, t * r.spinY, a * 0.5);
+      dummy.scale.set(r.sx, r.sy, r.sz);
+      dummy.updateMatrix();
+      target.setMatrixAt(i, dummy.matrix);
+    }
+    target.instanceMatrix.needsUpdate = true;
+  });
+
+  return <instancedMesh ref={mesh} args={[geometry, material, ROGUE_ASTEROID_COUNT]} frustumCulled={false} />;
+}
+
+// Periodic 3D shooting stars streaking across the deep space backdrop.
+function ShootingStars({ animate }: { animate: boolean }) {
+  const group = useRef<THREE.Group>(null);
+  const clock = useRef(0);
+  const meteors = useMemo(() => {
+    const random = seeded(99107);
+    return Array.from({ length: SHOOTING_STAR_COUNT }, (_, idx) => {
+      const start = new THREE.Vector3((random() - 0.5) * 46, 12 + random() * 14, -22 - random() * 26);
+      const dir = new THREE.Vector3((random() > 0.5 ? 1 : -1) * (0.75 + random() * 0.6), -0.45 - random() * 0.35, (random() - 0.5) * 0.3).normalize();
+      return {
+        start,
+        dir,
+        distance: 28 + random() * 16,
+        period: 6.5 + random() * 5.5,
+        offset: idx * 1.9,
+        duration: 0.75 + random() * 0.35,
+      };
+    });
+  }, []);
+
+  const geometry = useDisposable(useMemo(() => new THREE.CylinderGeometry(0.008, 0.045, 2.4, 6), []));
+  const material = useDisposable(
+    useMemo(
+      () =>
+        new THREE.MeshBasicMaterial({
+          color: '#e0f2fe',
+          transparent: true,
+          opacity: 0.85,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          toneMapped: false,
+        }),
+      [],
+    ),
+  );
+  const up = useMemo(() => new THREE.Vector3(0, 1, 0), []);
+
+  useFrame((_, delta) => {
+    if (!animate || !group.current) return;
+    clock.current += Math.min(delta, 0.1);
+    const children = group.current.children as THREE.Mesh[];
+    meteors.forEach((m, idx) => {
+      const child = children[idx];
+      if (!child) return;
+      const cycle = (clock.current + m.offset) % m.period;
+      if (cycle > m.duration) {
+        child.visible = false;
+        return;
+      }
+      const p = cycle / m.duration;
+      child.visible = true;
+      child.position.copy(m.start).addScaledVector(m.dir, p * m.distance);
+      child.quaternion.setFromUnitVectors(up, m.dir);
+      const fade = Math.sin(p * Math.PI);
+      child.scale.set(1, 0.5 + fade * 0.9, 1);
+    });
+  });
+
+  return (
+    <group ref={group}>
+      {meteors.map((_, idx) => (
+        <mesh key={idx} geometry={geometry} material={material} visible={false} renderOrder={-1} />
+      ))}
     </group>
   );
 }
@@ -967,12 +1189,24 @@ export default function PlanetScene({ planets, events }: SceneProps) {
         onPointerMissed={() => setPinned(null)}
       >
         <CameraRig planets={planets} nodes={nodes} />
+        <OrbitControls
+          enableZoom={false}
+          enablePan={false}
+          enableDamping
+          dampingFactor={0.06}
+          rotateSpeed={0.55}
+          minPolarAngle={0.35}
+          maxPolarAngle={1.38}
+        />
         <Clock time={time} hover={hover} paused={reducedMotion} />
         <DepthRange depth={depth} />
         <ambientLight intensity={look.ambient} />
-        <pointLight position={[0, 0, 0]} intensity={look.sun} decay={0.35} color="#fffaf2" />
+        <pointLight position={[0, 0, 0]} intensity={look.sun} decay={0.28} color="#fffaf2" />
         {dark && <Starfield animate={!reducedMotion} />}
+        {dark && <ShootingStars animate={!reducedMotion} />}
         <Sun dark={dark} animate={!reducedMotion} />
+        <AsteroidBelt time={time} dark={dark} />
+        <RogueAsteroids time={time} dark={dark} />
         {planets.map((planet) => {
           const event = events.find((item) => item.planetId === planet.id);
           return (

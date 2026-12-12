@@ -9,6 +9,7 @@ import { PlanetOrbitFallback } from '@/components/PlanetOrbitFallback';
 import { SceneBoundary } from '@/components/SceneBoundary';
 import { Signal } from '@/components/Signal';
 import { useSiteData } from '@/components/SiteData';
+import { Tilt } from '@/components/Tilt';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -113,17 +114,34 @@ export default function Home() {
               <Link to="/lookup">Find my pass</Link>
             </Button>
           </div>
-          <dl className="mt-10 grid max-w-md grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-panel/75 backdrop-blur-sm">
-            {stats.map(({ label, value, dot }) => (
-              <div key={label} className="px-4 py-3.5 sm:px-5 sm:py-4">
-                <dt className="eyebrow flex items-center gap-1.5 text-[10px]">
-                  <span className={`size-1.5 rounded-full ${dot}`} aria-hidden="true" />
-                  {label}
-                </dt>
-                <dd className="mt-1 font-display text-2xl font-bold tabular-nums sm:text-3xl">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="tilt-stage mt-10 max-w-md">
+            <Tilt
+              max={7}
+              className="relative overflow-hidden rounded-2xl border border-g-blue/30 bg-gradient-to-br from-panel/90 via-panel/80 to-g-blue/10 shadow-[0_18px_42px_-16px_rgba(66,133,244,0.38)] backdrop-blur-md"
+            >
+              <div
+                className="pointer-events-none absolute -right-10 -top-12 size-36 rounded-full bg-g-blue/15 blur-2xl"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute -bottom-10 left-6 size-28 rounded-full bg-g-yellow/10 blur-2xl"
+                aria-hidden="true"
+              />
+              <dl className="relative grid grid-cols-3 divide-x divide-line/80">
+                {stats.map(({ label, value, dot }) => (
+                  <div key={label} className="px-4 py-3.5 sm:px-5 sm:py-4">
+                    <dt className="eyebrow flex items-center gap-1.5 text-[10px]">
+                      <span className={`size-1.5 rounded-full shadow-[0_0_8px_currentColor] ${dot}`} aria-hidden="true" />
+                      {label}
+                    </dt>
+                    <dd className="mt-1 font-display text-2xl font-bold tabular-nums drop-shadow-[0_2px_10px_rgba(66,133,244,0.28)] sm:text-3xl">
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Tilt>
+          </div>
         </motion.div>
 
         <div
@@ -144,6 +162,8 @@ export default function Home() {
             </SceneBoundary>
           </Suspense>
           <p className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium text-muted">
+            Drag to orbit
+            <span aria-hidden="true"> · </span>
             Select an event to open it
             <span aria-hidden="true"> · </span>
             <span className="hidden [@media(hover:hover)]:inline">Hover a planet to see its name</span>

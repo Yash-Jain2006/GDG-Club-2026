@@ -1,8 +1,8 @@
 import type { Planet } from '@shared/schemas';
 import * as THREE from 'three';
 
-export const EARTH_YEAR = 48; // seconds one Earth orbit takes on screen
-export const EARTH_DAY = 10; // seconds one Earth turn takes on screen
+export const EARTH_YEAR = 28; // seconds one Earth orbit takes on screen
+export const EARTH_DAY = 6; // seconds one Earth turn takes on screen
 
 const DEG = Math.PI / 180;
 const TAU = Math.PI * 2;
@@ -29,8 +29,9 @@ interface Motion {
   phase: number;
 }
 
-// Distances are compressed so the whole system fits one frame. The order is the real one.
-export const ORBITS = [0, 2.2, 3.3, 4.6, 5.75, 7.3, 9.7, 12.1, 13.6];
+// Distances are compressed so the whole system fits one frame. The order is the real one,
+// with a dedicated gap between Mars (6.2) and Jupiter (8.8) for the Asteroid Belt.
+export const ORBITS = [0, 2.5, 3.6, 4.9, 6.2, 8.8, 11.4, 13.8, 15.6];
 
 // Real orbital periods, axial tilts and orbital inclinations. The two slow rotators are nudged up so their turn can be seen.
 const SOLAR: Record<string, Motion> = {
@@ -69,7 +70,8 @@ export function bodyOf(planet: Planet): Body {
 }
 
 export function orbitAngle(body: Body, time: number): number {
-  return body.phase + (time * TAU) / (EARTH_YEAR * body.period);
+  const effectivePeriod = body.period <= 1 ? body.period : body.period ** 0.52;
+  return body.phase + (time * TAU) / (EARTH_YEAR * effectivePeriod);
 }
 
 // Seen from above the north pole every planet travels counter-clockwise.

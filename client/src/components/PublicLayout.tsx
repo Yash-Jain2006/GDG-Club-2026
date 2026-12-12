@@ -29,7 +29,7 @@ export function PublicLayout() {
 
   if (loading) {
     return (
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-6 lg:px-8">
         <Skeleton className="h-14 w-full" />
         <Skeleton className="h-72 w-full" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -86,7 +86,7 @@ export function PublicLayout() {
     <div className="flex min-h-screen flex-col overflow-x-clip">
       <header className="sticky top-0 z-40 border-b border-line/80 bg-panel/85 backdrop-blur-md print:hidden">
         <div className="gdg-bar h-1 w-full" />
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-3">
             <Mark logo={settings.logo} />
             <span className="grid leading-tight">
@@ -141,7 +141,7 @@ export function PublicLayout() {
 
       <footer className="mt-20 border-t border-line bg-panel-2 print:hidden">
         <div className="gdg-bar h-1 w-full" />
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_1.1fr]">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.5fr_0.9fr_1.1fr] lg:px-8">
           <div className="grid content-start gap-4">
             <img
               src="/gdg-lockup.png"
@@ -171,7 +171,7 @@ export function PublicLayout() {
                 },
                 {
                   label: 'LinkedIn',
-                  href: settings.socials.find((s) => /linkedin/i.test(s.label))?.url ?? 'https://linkedin.com',
+                  href: settings.socials.find((s) => /linkedin/i.test(s.label))?.url ?? 'https://www.linkedin.com/company/gdgmu/',
                   icon: (
                     <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -182,7 +182,7 @@ export function PublicLayout() {
                 },
                 {
                   label: 'Instagram',
-                  href: settings.socials.find((s) => /instagram/i.test(s.label))?.url ?? 'https://instagram.com',
+                  href: settings.socials.find((s) => /instagram/i.test(s.label))?.url ?? 'https://www.instagram.com/gdscmu',
                   icon: (
                     <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -193,7 +193,7 @@ export function PublicLayout() {
                 },
                 {
                   label: 'Twitter',
-                  href: settings.socials.find((s) => /twitter|x\b/i.test(s.label))?.url ?? 'https://x.com',
+                  href: settings.socials.find((s) => /twitter|x\b/i.test(s.label))?.url ?? 'https://x.com/mugdsc',
                   icon: (
                     <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
@@ -269,22 +269,20 @@ export function PublicLayout() {
             )}
           </div>
         </div>
-        <div className="border-t border-line/70">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-muted">
+        <div className="relative border-t border-line/70">
+          <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-muted sm:px-6 lg:px-8">
             <p>
               © {new Date().getFullYear()} {settings.clubName.replace(/\bGDG\b/g, 'Google Developer Groups')} · {settings.campus}
             </p>
-            <div className="flex items-center gap-4">
-              <p>Built by students, for students.</p>
-              <button
-                type="button"
-                aria-label="Back to top"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="grid size-9 place-items-center rounded-full border border-line bg-panel text-muted transition-colors hover:border-line-strong hover:bg-panel-2 hover:text-paper"
-              >
-                <ArrowUp className="size-4" />
-              </button>
-            </div>
+            <p className="pr-14">Built by students, for students.</p>
+            <button
+              type="button"
+              aria-label="Back to top"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="absolute -top-5 right-4 grid size-10 place-items-center rounded-full border border-line bg-panel text-muted shadow-md transition-all hover:-translate-y-0.5 hover:border-line-strong hover:bg-panel-2 hover:text-paper sm:right-6 lg:right-8"
+            >
+              <ArrowUp className="size-4" />
+            </button>
           </div>
         </div>
       </footer>

@@ -81,7 +81,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <section className="grid items-center gap-6 pt-4 pb-8 lg:grid-cols-[1.02fr_1.1fr] lg:gap-8 lg:pt-6 lg:pb-12">
         <motion.div
           className="relative"
@@ -503,7 +503,12 @@ export default function Home() {
               <h2 id="about" className="mt-1.5 font-display text-3xl font-bold tracking-tight">
                 {settings.tagline}
               </h2>
-              <p className="mt-3 max-w-xl whitespace-pre-line text-sm leading-relaxed text-muted sm:text-base">{settings.about}</p>
+              <p className="mt-3 max-w-xl whitespace-pre-line text-sm leading-relaxed text-muted sm:text-base">
+                Google Developer Groups on Campus Medicaps University is a thriving community of tech enthusiasts, driven by a shared passion for technology and innovation. We organize hackathons, collaborative projects, and expert-led technical sessions that bridge the gap between theory and practical application. We provide valuable resources, mentorship, and a collaborative platform for growth.
+              </p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+                Join us to enhance your skills, learn from industry leaders, and contribute to shaping the future of technology.
+              </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button asChild size="sm">
                   <Link to="/events">
@@ -549,7 +554,7 @@ export default function Home() {
             Organizers
           </h2>
         </div>
-        <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-3">
+        <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-3">
           {ORGANIZERS.map((organizer) => (
             <article
               key={organizer.name}

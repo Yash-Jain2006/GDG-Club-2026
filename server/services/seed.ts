@@ -153,7 +153,8 @@ export const seedSettings = (): Settings[] => [
     tagline: "Explore what's next",
     heroTitle: 'Every event is a planet. Details drop when the countdown ends.',
     heroSubtitle: 'Pick a planet to see what is coming. Dates, venues and details stay classified until the club unlocks them.',
-    about: 'GDG on Campus is a student-led developer community at Medicaps University. Workshops, talks and hackathons, run by students and open to everyone.',
+    about:
+      'Google Developer Groups on Campus Medicaps University is a thriving community of tech enthusiasts, driven by a shared passion for technology and innovation. We organize hackathons, collaborative projects, and expert-led technical sessions that bridge the gap between theory and practical application. We provide valuable resources, mentorship, and a collaborative platform for growth.\n\nJoin us to enhance your skills, learn from industry leaders, and contribute to shaping the future of technology.',
     logo: '',
     contactEmail: '',
     joinLink: '',

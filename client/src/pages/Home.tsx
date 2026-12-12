@@ -275,7 +275,7 @@ export default function Home() {
           <>
             <div
               ref={lineupRef}
-              className="no-scrollbar flex items-stretch gap-2.5 overflow-x-auto pb-2 snap-x snap-mandatory"
+              className="no-scrollbar flex items-stretch gap-2 overflow-x-auto pb-2 snap-x snap-mandatory"
               role="list"
               aria-label="Events lineup"
             >
@@ -290,7 +290,7 @@ export default function Home() {
                       type="button"
                       role="listitem"
                       onClick={() => setSelectedEvent(event)}
-                      className="brutal group flex w-[300px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[340px] lg:w-[372px]"
+                      className="brutal group flex w-[285px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[320px] lg:w-[calc((100%_-_5.5rem)/3)]"
                     >
                       <div className={`relative h-36 w-full overflow-hidden border-b border-line ${banner ? 'bg-white' : 'bg-panel-2'}`}>
                         {banner ? (
@@ -366,9 +366,9 @@ export default function Home() {
                     </button>
 
                     {index < lineup.length - 1 && (
-                      <div className="flex shrink-0 items-center justify-center px-0.5" aria-hidden="true">
+                      <div className="flex w-7 shrink-0 items-center justify-center" aria-hidden="true">
                         <div className="flex items-center">
-                          <span className="h-[2px] w-4 rounded-full bg-paper/35 sm:w-6" />
+                          <span className="h-[2px] w-3.5 rounded-full bg-paper/35" />
                           <ArrowRight className="-ml-1.5 size-5 stroke-[2.25] text-paper/75" />
                         </div>
                       </div>

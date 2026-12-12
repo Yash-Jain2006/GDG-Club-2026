@@ -1,6 +1,6 @@
 import { ArrowRight, Megaphone, Pin } from 'lucide-react';
 import { motion } from 'motion/react';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EventCard } from '@/components/EventCard';
 import { PlanetOrbitFallback } from '@/components/PlanetOrbitFallback';
@@ -8,6 +8,7 @@ import { SceneBoundary } from '@/components/SceneBoundary';
 import { useSiteData } from '@/components/SiteData';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatDate } from '@/lib/format';
 
@@ -22,8 +23,37 @@ const STEPS = [
 
 const STEP_TONES = ['bg-g-blue-soft text-g-blue-dark', 'bg-g-red-soft text-g-red-dark', 'bg-g-yellow-soft text-g-yellow-dark', 'bg-g-green-soft text-g-green-dark'];
 
+interface OrganizerProfile {
+  name: string;
+  role: string;
+  photo: string;
+  bio: string;
+}
+
+const ORGANIZERS: OrganizerProfile[] = [
+  {
+    name: 'Devanshu Pal',
+    role: 'GDGoC Organizer',
+    photo: '/organizers/devanshu-pal.jpg',
+    bio: 'Leading Google Developer Groups on Campus at Medicaps University — coordinating developer events, workshops, and community initiatives.',
+  },
+  {
+    name: 'Anoop Verma',
+    role: 'GDGoC Organizer',
+    photo: '/organizers/anoop-verma.jpg',
+    bio: 'Organizing technical sessions, hands-on study jams, and campus developer programs with Google Developer Groups on Campus at Medicaps University.',
+  },
+  {
+    name: 'Angel Neema',
+    role: 'GDGoC Organizer',
+    photo: '/organizers/angel-neema.jpg',
+    bio: 'Driving community engagement, speaker sessions, and student developer outreach for Google Developer Groups on Campus at Medicaps University.',
+  },
+];
+
 export default function Home() {
   const { data, refresh } = useSiteData();
+  const [selectedOrganizer, setSelectedOrganizer] = useState<OrganizerProfile | null>(null);
   if (!data) return null;
 
   const { settings, events, planets, announcements } = data;
@@ -32,28 +62,37 @@ export default function Home() {
   const classified = upcoming.filter((event) => Object.values(event.reveal).some((shown) => !shown)).length;
   const planetOf = (id: string) => planets.find((planet) => planet.id === id);
   const fallback = <PlanetOrbitFallback planets={planets} events={events} />;
-  const stats: [string, number][] = [
-    ['Planets', planets.length],
-    ['Upcoming', upcoming.length],
-    ['Classified', classified],
+  const stats: { label: string; value: number; dot: string }[] = [
+    { label: 'Planets', value: planets.length, dot: 'bg-g-blue' },
+    { label: 'Upcoming', value: upcoming.length, dot: 'bg-g-green' },
+    { label: 'Classified', value: classified, dot: 'bg-g-yellow' },
   ];
 
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <section className="grid items-center gap-6 py-8 lg:grid-cols-[1fr_1.12fr] lg:gap-4 lg:py-14">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}>
-          <p className="eyebrow inline-flex items-center gap-2.5">
-            <span className="flex gap-1" aria-hidden="true">
-              <span className="size-1.5 rounded-full bg-g-blue" />
-              <span className="size-1.5 rounded-full bg-g-red" />
-              <span className="size-1.5 rounded-full bg-g-yellow" />
-              <span className="size-1.5 rounded-full bg-g-green" />
+      <section className="grid items-center gap-8 py-10 lg:grid-cols-[1.02fr_1.1fr] lg:gap-8 lg:py-16">
+        <motion.div
+          className="relative"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+        >
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-panel/80 px-3.5 py-1.5 backdrop-blur-sm">
+            <span className="flex gap-1.5" aria-hidden="true">
+              <span className="size-2 rounded-full bg-g-blue" />
+              <span className="size-2 rounded-full bg-g-red" />
+              <span className="size-2 rounded-full bg-g-yellow" />
+              <span className="size-2 rounded-full bg-g-green" />
             </span>
-            {settings.clubName} · {settings.campus}
-          </p>
-          <h1 className="mt-5 font-display text-4xl font-medium leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.5rem]">{settings.heroTitle}</h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{settings.heroSubtitle}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+            <span className="eyebrow text-[11px] tracking-[0.14em] text-paper/90">
+              {settings.clubName} · {settings.campus}
+            </span>
+          </div>
+          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.35rem]">
+            {settings.heroTitle}
+          </h1>
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-[17px]">{settings.heroSubtitle}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
               <Link to="/events">
                 Explore events <ArrowRight />
@@ -63,11 +102,14 @@ export default function Home() {
               <Link to="/lookup">Find my pass</Link>
             </Button>
           </div>
-          <dl className="mt-10 flex flex-wrap gap-x-9 gap-y-5">
-            {stats.map(([label, value]) => (
-              <div key={label}>
-                <dt className="eyebrow">{label}</dt>
-                <dd className="mt-1 font-display text-3xl font-bold tabular-nums">{value}</dd>
+          <dl className="mt-10 grid max-w-md grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-panel/75 backdrop-blur-sm">
+            {stats.map(({ label, value, dot }) => (
+              <div key={label} className="px-4 py-3.5 sm:px-5 sm:py-4">
+                <dt className="eyebrow flex items-center gap-1.5 text-[10px]">
+                  <span className={`size-1.5 rounded-full ${dot}`} aria-hidden="true" />
+                  {label}
+                </dt>
+                <dd className="mt-1 font-display text-2xl font-bold tabular-nums sm:text-3xl">{value}</dd>
               </div>
             ))}
           </dl>
@@ -184,6 +226,55 @@ export default function Home() {
             </ol>
           </div>
         </div>
+      </section>
+
+      <section className="py-12" aria-labelledby="organizers">
+        <div className="mb-8 text-center">
+          <p className="eyebrow">People</p>
+          <h2 id="organizers" className="mt-1 font-display text-3xl font-bold tracking-tight">
+            Organizers
+          </h2>
+        </div>
+        <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-3">
+          {ORGANIZERS.map((organizer) => (
+            <article
+              key={organizer.name}
+              className="brutal-sm flex flex-col items-center p-6 text-center transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <div className="size-28 overflow-hidden rounded-full border-2 border-line bg-panel-2 shadow-sm">
+                <img src={organizer.photo} alt={organizer.name} className="size-full scale-[1.04] object-cover" />
+              </div>
+              <h3 className="mt-4 font-display text-lg font-bold tracking-tight">{organizer.name}</h3>
+              <p className="mt-1 text-sm text-muted">{organizer.role}</p>
+              <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => setSelectedOrganizer(organizer)}>
+                See bio
+              </Button>
+            </article>
+          ))}
+        </div>
+
+        <Dialog open={selectedOrganizer !== null} onOpenChange={(open) => !open && setSelectedOrganizer(null)}>
+          <DialogContent>
+            {selectedOrganizer && (
+              <>
+                <DialogHeader>
+                  <div className="flex items-center gap-4">
+                    <div className="size-16 shrink-0 overflow-hidden rounded-full border border-line bg-panel-2">
+                      <img src={selectedOrganizer.photo} alt={selectedOrganizer.name} className="size-full scale-[1.04] object-cover" />
+                    </div>
+                    <div>
+                      <DialogTitle>{selectedOrganizer.name}</DialogTitle>
+                      <DialogDescription className="mt-0.5">
+                        {selectedOrganizer.role} · Google Developer Groups on Campus, {settings.campus}
+                      </DialogDescription>
+                    </div>
+                  </div>
+                </DialogHeader>
+                <p className="text-sm leading-relaxed text-muted">{selectedOrganizer.bio}</p>
+              </>
+            )}
+          </DialogContent>
+        </Dialog>
       </section>
     </div>
   );

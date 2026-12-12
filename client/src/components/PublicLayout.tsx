@@ -198,7 +198,7 @@ export function PublicLayout() {
         <div className="border-t border-line/70">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-muted">
             <p>
-              © {new Date().getFullYear()} {settings.clubName} · {settings.campus}
+              © {new Date().getFullYear()} {settings.clubName.replace(/\bGDG\b/g, 'Google Developer Groups')} · {settings.campus}
             </p>
             <p>Open to every student on campus.</p>
           </div>

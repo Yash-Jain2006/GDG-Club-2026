@@ -26,7 +26,7 @@ export const seedEvents = (): EventItem[] => [
     endTime: '13:00',
     venue: 'Auditorium, Medicaps University',
     planetId: 'mercury',
-    poster: '',
+    poster: '/events/llm-behind-the-scenes.jpg',
     link: 'https://gdg.community.dev/events/details/google-gdg-on-campus-medi-caps-university-indore-india-presents-llm-behind-the-scenes/',
     linkLabel: 'GDG Community page',
     reveal: { tagline: true, date: true, time: true, venue: true, description: true, poster: true },

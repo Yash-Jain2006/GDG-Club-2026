@@ -1,16 +1,19 @@
-import { ArrowRight, Megaphone, Pin } from 'lucide-react';
+import type { PublicEvent } from '@shared/schemas';
+import { ArrowRight, Calendar, Clock, ExternalLink, Lock, MapPin, Megaphone, Pin } from 'lucide-react';
 import { motion } from 'motion/react';
-import { lazy, Suspense, useState } from 'react';
+import { Fragment, lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { EventCard } from '@/components/EventCard';
+import { Countdown } from '@/components/Countdown';
+import { LockedRow } from '@/components/EventCard';
 import { PlanetOrbitFallback } from '@/components/PlanetOrbitFallback';
 import { SceneBoundary } from '@/components/SceneBoundary';
+import { Signal } from '@/components/Signal';
 import { useSiteData } from '@/components/SiteData';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
-import { formatDate } from '@/lib/format';
+import { formatDate, formatTimeRange } from '@/lib/format';
 
 const PlanetScene = lazy(() => import('@/components/PlanetScene'));
 
@@ -54,6 +57,7 @@ const ORGANIZERS: OrganizerProfile[] = [
 export default function Home() {
   const { data, refresh } = useSiteData();
   const [selectedOrganizer, setSelectedOrganizer] = useState<OrganizerProfile | null>(null);
+  const [selectedEvent, setSelectedEvent] = useState<PublicEvent | null>(null);
   if (!data) return null;
 
   const { settings, events, planets, announcements } = data;
@@ -61,6 +65,8 @@ export default function Home() {
   const lineup = [...events.filter((event) => event.phase === 'past'), ...upcoming];
   const classified = upcoming.filter((event) => Object.values(event.reveal).some((shown) => !shown)).length;
   const planetOf = (id: string) => planets.find((planet) => planet.id === id);
+  const posterOf = (event: PublicEvent) =>
+    event.poster || (event.slug === 'llm' && event.reveal.poster ? '/events/llm-behind-the-scenes.jpg' : '');
   const fallback = <PlanetOrbitFallback planets={planets} events={events} />;
   const stats: { label: string; value: number; dot: string }[] = [
     { label: 'Planets', value: planets.length, dot: 'bg-g-blue' },
@@ -190,11 +196,210 @@ export default function Home() {
         {lineup.length === 0 ? (
           <p className="brutal-sm p-6 text-sm text-muted">Nothing is scheduled right now. Watch the bulletin for the next drop.</p>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {lineup.map((event) => (
-              <EventCard key={event.id} event={event} planet={planetOf(event.planetId)} onRevealed={() => void refresh()} />
-            ))}
-          </div>
+          <>
+            <div className="flex items-stretch gap-3 overflow-x-auto pb-4 snap-x snap-mandatory" role="list" aria-label="Events lineup">
+              {lineup.map((event, index) => {
+                const planet = planetOf(event.planetId);
+                const isClassified = Object.values(event.reveal).some((shown) => !shown);
+                const banner = posterOf(event);
+
+                return (
+                  <Fragment key={event.id}>
+                    <button
+                      type="button"
+                      role="listitem"
+                      onClick={() => setSelectedEvent(event)}
+                      className="brutal group flex w-[300px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[340px]"
+                    >
+                      <div className="relative h-36 w-full overflow-hidden border-b border-line bg-panel-2">
+                        {banner ? (
+                          <img
+                            src={banner}
+                            alt={event.name}
+                            className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          />
+                        ) : (
+                          <div className="relative flex size-full flex-col justify-between p-4">
+                            <div
+                              className="pointer-events-none absolute -right-8 -top-8 size-36 rounded-full opacity-25 blur-2xl"
+                              style={{ backgroundColor: planet?.color ?? '#4285f4' }}
+                              aria-hidden="true"
+                            />
+                            <div className="flex items-center justify-between">
+                              <span
+                                className="inline-block size-3 rounded-full ring-4 ring-white/5"
+                                style={{ backgroundColor: planet?.color ?? '#fbbc04' }}
+                                aria-hidden="true"
+                              />
+                              {isClassified && (
+                                <Badge>
+                                  <Lock className="size-3" /> Classified
+                                </Badge>
+                              )}
+                            </div>
+                            <p className="eyebrow text-[10px] text-muted">{planet?.name ?? 'Event'} Orbit</p>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex flex-1 flex-col gap-3 p-5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge variant="outline">{event.category}</Badge>
+                          {event.phase === 'live' && <Badge variant="green">Live</Badge>}
+                          {event.phase === 'past' && <Badge variant="muted">Past</Badge>}
+                        </div>
+
+                        <div>
+                          <h3 className="font-display text-xl font-bold leading-snug group-hover:text-g-blue">{event.name}</h3>
+                          {event.tagline && <p className="mt-1 line-clamp-1 text-xs text-muted">{event.tagline}</p>}
+                        </div>
+
+                        {isClassified && event.revealAt ? (
+                          <div className="mt-auto grid gap-1.5 pt-1">
+                            <span className="eyebrow flex items-center gap-2 text-[10px]">
+                              <Signal /> Details drop in
+                            </span>
+                            <Countdown target={event.revealAt} onDone={() => void refresh()} />
+                          </div>
+                        ) : (
+                          <div className="mt-auto grid gap-1.5 pt-1 text-xs text-muted">
+                            {event.date && (
+                              <span className="flex items-center gap-2">
+                                <Calendar className="size-3.5 text-g-blue-dark" />
+                                {formatDate(event.date)}
+                              </span>
+                            )}
+                            {event.venue && (
+                              <span className="flex items-center gap-2">
+                                <MapPin className="size-3.5 text-g-red-dark" />
+                                <span className="truncate">{event.venue}</span>
+                              </span>
+                            )}
+                          </div>
+                        )}
+
+                        <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-link">
+                          View details <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      </div>
+                    </button>
+
+                    {index < lineup.length - 1 && (
+                      <div className="flex shrink-0 items-center justify-center px-1 text-muted/60" aria-hidden="true">
+                        <div className="flex items-center">
+                          <span className="h-px w-5 bg-line-strong sm:w-7" />
+                          <ArrowRight className="-ml-1 size-4 text-line-strong" />
+                        </div>
+                      </div>
+                    )}
+                  </Fragment>
+                );
+              })}
+            </div>
+
+            <Dialog open={selectedEvent !== null} onOpenChange={(open) => !open && setSelectedEvent(null)}>
+              <DialogContent className="max-w-xl p-0 overflow-hidden">
+                {selectedEvent && (() => {
+                  const isClassified = Object.values(selectedEvent.reveal).some((shown) => !shown);
+                  const banner = posterOf(selectedEvent);
+
+                  return (
+                    <>
+                      {banner && (
+                        <div className="h-44 w-full overflow-hidden border-b border-line bg-panel-2">
+                          <img src={banner} alt={selectedEvent.name} className="size-full object-cover" />
+                        </div>
+                      )}
+                      <div className="grid gap-4 p-6">
+                        <DialogHeader>
+                          <div className="mb-1 flex flex-wrap items-center gap-2">
+                            <Badge variant="outline">{selectedEvent.category}</Badge>
+                            {selectedEvent.phase === 'live' && <Badge variant="green">Live</Badge>}
+                            {selectedEvent.phase === 'past' && <Badge variant="muted">Past</Badge>}
+                            {isClassified && (
+                              <Badge>
+                                <Lock className="size-3" /> Classified
+                              </Badge>
+                            )}
+                          </div>
+                          <DialogTitle className="text-2xl">{selectedEvent.name}</DialogTitle>
+                          {selectedEvent.tagline && <DialogDescription>{selectedEvent.tagline}</DialogDescription>}
+                        </DialogHeader>
+
+                        {selectedEvent.reveal.description && selectedEvent.description && (
+                          <p className="text-sm leading-relaxed text-muted">{selectedEvent.description}</p>
+                        )}
+
+                        {isClassified ? (
+                          <div className="grid gap-3">
+                            {selectedEvent.revealAt && (
+                              <div className="grid gap-1.5">
+                                <span className="eyebrow flex items-center gap-2">
+                                  <Signal /> Details drop in
+                                </span>
+                                <Countdown target={selectedEvent.revealAt} onDone={() => void refresh()} />
+                              </div>
+                            )}
+                            <div className="grid gap-1.5">
+                              {!selectedEvent.reveal.date && <LockedRow label="Date" />}
+                              {!selectedEvent.reveal.time && <LockedRow label="Time" />}
+                              {!selectedEvent.reveal.venue && <LockedRow label="Venue" />}
+                              {!selectedEvent.reveal.description && <LockedRow label="Details" />}
+                            </div>
+                          </div>
+                        ) : (
+                          <dl className="grid gap-2.5 text-sm">
+                            {selectedEvent.date && (
+                              <div className="flex items-center gap-2.5">
+                                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-g-blue-soft text-g-blue-dark">
+                                  <Calendar className="size-4" />
+                                </span>
+                                <dt className="sr-only">Date</dt>
+                                <dd className="font-medium">{formatDate(selectedEvent.date)}</dd>
+                              </div>
+                            )}
+                            {selectedEvent.startTime && (
+                              <div className="flex items-center gap-2.5">
+                                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-g-yellow-soft text-g-yellow-dark">
+                                  <Clock className="size-4" />
+                                </span>
+                                <dt className="sr-only">Time</dt>
+                                <dd className="font-medium">{formatTimeRange(selectedEvent.startTime, selectedEvent.endTime)}</dd>
+                              </div>
+                            )}
+                            {selectedEvent.venue && (
+                              <div className="flex items-center gap-2.5">
+                                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-g-red-soft text-g-red-dark">
+                                  <MapPin className="size-4" />
+                                </span>
+                                <dt className="sr-only">Venue</dt>
+                                <dd className="font-medium">{selectedEvent.venue}</dd>
+                              </div>
+                            )}
+                          </dl>
+                        )}
+
+                        <div className="flex flex-wrap items-center gap-3 pt-2">
+                          <Button asChild size="sm">
+                            <Link to={`/events/${selectedEvent.slug}`} onClick={() => setSelectedEvent(null)}>
+                              {selectedEvent.registration.state === 'open' ? 'Register' : 'Open event page'} <ArrowRight />
+                            </Link>
+                          </Button>
+                          {selectedEvent.link && (
+                            <Button asChild variant="outline" size="sm">
+                              <a href={selectedEvent.link} target="_blank" rel="noreferrer">
+                                {selectedEvent.linkLabel || 'External link'} <ExternalLink />
+                              </a>
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
+              </DialogContent>
+            </Dialog>
+          </>
         )}
       </section>
 

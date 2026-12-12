@@ -182,8 +182,8 @@ export default function Home() {
               : 'md:grid-cols-3';
 
         return (
-          <section className="py-8" aria-labelledby="bulletin">
-            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <section className="py-6" aria-labelledby="bulletin">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
               <h2 id="bulletin" className="flex items-center gap-2.5 font-display text-2xl font-bold sm:text-3xl">
                 <Megaphone className="size-5 text-g-blue-dark" />
                 Bulletin
@@ -201,7 +201,7 @@ export default function Home() {
                   className="brutal-sm flex flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <div className={`h-1 w-full ${item.pinned ? 'bg-g-blue' : 'bg-line-strong'}`} />
-                  <div className="flex flex-1 flex-col gap-2.5 p-5">
+                  <div className="flex flex-1 flex-col gap-1.5 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       {item.pinned ? (
                         <Badge variant="default">
@@ -212,8 +212,8 @@ export default function Home() {
                       )}
                       <span className="eyebrow text-[10px]">{formatDate(item.publishedAt.slice(0, 10))}</span>
                     </div>
-                    <h3 className="font-display text-lg font-bold leading-snug">{item.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted">{item.body}</p>
+                    <h3 className="font-display text-base font-bold leading-snug">{item.title}</h3>
+                    <p className="text-xs leading-relaxed text-muted sm:text-sm">{item.body}</p>
                     {item.link && (
                       <a
                         className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-semibold text-link hover:underline"
@@ -290,7 +290,7 @@ export default function Home() {
                       type="button"
                       role="listitem"
                       onClick={() => setSelectedEvent(event)}
-                      className="brutal group flex w-[285px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[320px] lg:w-[calc((100%_-_5.5rem)/3)]"
+                      className="brutal group flex w-[285px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[320px] lg:w-[calc((100%_-_8rem)/3)]"
                     >
                       <div className={`relative h-36 w-full overflow-hidden border-b border-line ${banner ? 'bg-white' : 'bg-panel-2'}`}>
                         {banner ? (
@@ -366,10 +366,10 @@ export default function Home() {
                     </button>
 
                     {index < lineup.length - 1 && (
-                      <div className="flex w-7 shrink-0 items-center justify-center" aria-hidden="true">
+                      <div className="flex w-12 shrink-0 items-center justify-center" aria-hidden="true">
                         <div className="flex items-center">
-                          <span className="h-[2px] w-3.5 rounded-full bg-paper/35" />
-                          <ArrowRight className="-ml-1.5 size-5 stroke-[2.25] text-paper/75" />
+                          <span className="h-[2px] w-8 rounded-full bg-paper/40" />
+                          <ArrowRight className="-ml-1.5 size-5 stroke-[2.25] text-paper/80" />
                         </div>
                       </div>
                     )}

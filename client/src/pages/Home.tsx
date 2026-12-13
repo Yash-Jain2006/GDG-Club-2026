@@ -100,7 +100,7 @@ export default function Home() {
               {settings.clubName} · {settings.campus}
             </span>
           </div>
-          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.35rem]">
+          <h1 className="mt-6 font-display text-3xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.35rem]">
             {settings.heroTitle}
           </h1>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-[17px]">{settings.heroSubtitle}</p>
@@ -129,7 +129,7 @@ export default function Home() {
               />
               <dl className="relative grid grid-cols-3 divide-x divide-line/80">
                 {stats.map(({ label, value, dot }) => (
-                  <div key={label} className="px-4 py-3.5 sm:px-5 sm:py-4">
+                  <div key={label} className="px-3 py-3 sm:px-5 sm:py-4">
                     <dt className="eyebrow flex items-center gap-1.5 text-[10px]">
                       <span className={`size-1.5 rounded-full shadow-[0_0_8px_currentColor] ${dot}`} aria-hidden="true" />
                       {label}
@@ -161,7 +161,7 @@ export default function Home() {
               <PlanetScene planets={planets} events={events} />
             </SceneBoundary>
           </Suspense>
-          <p className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium text-muted">
+          <p className="pointer-events-none absolute bottom-0 left-1/2 w-full -translate-x-1/2 px-2 text-center text-[11px] font-medium text-muted sm:w-auto sm:whitespace-nowrap">
             Drag to orbit
             <span aria-hidden="true"> · </span>
             Select an event to open it
@@ -290,7 +290,7 @@ export default function Home() {
                       type="button"
                       role="listitem"
                       onClick={() => setSelectedEvent(event)}
-                      className="brutal group flex w-[285px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[320px] lg:w-[calc((100%_-_8rem)/3)]"
+                      className="brutal group flex w-[82vw] max-w-[300px] shrink-0 snap-start flex-col overflow-hidden text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-g-blue sm:w-[320px] sm:max-w-none lg:w-[calc((100%_-_8rem)/3)]"
                     >
                       <div className={`relative h-36 w-full overflow-hidden border-b border-line ${banner ? 'bg-white' : 'bg-panel-2'}`}>
                         {banner ? (
@@ -366,9 +366,9 @@ export default function Home() {
                     </button>
 
                     {index < lineup.length - 1 && (
-                      <div className="flex w-12 shrink-0 items-center justify-center" aria-hidden="true">
+                      <div className="flex w-8 shrink-0 items-center justify-center sm:w-12" aria-hidden="true">
                         <div className="flex items-center">
-                          <span className="h-[2px] w-8 rounded-full bg-paper/40" />
+                          <span className="h-[2px] w-4 rounded-full bg-paper/40 sm:w-8" />
                           <ArrowRight className="-ml-1.5 size-5 stroke-[2.25] text-paper/80" />
                         </div>
                       </div>

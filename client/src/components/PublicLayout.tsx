@@ -270,11 +270,11 @@ export function PublicLayout() {
           </div>
         </div>
         <div className="relative border-t border-line/70">
-          <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-muted sm:px-6 lg:px-8">
-            <p>
+          <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-4 py-5 text-xs text-muted sm:flex-row sm:items-center sm:gap-4 sm:px-6 lg:px-8">
+            <p className="pr-14 sm:pr-0">
               © {new Date().getFullYear()} {settings.clubName.replace(/\bGDG\b/g, 'Google Developer Groups')} · {settings.campus}
             </p>
-            <p className="pr-14">Built by students, for students.</p>
+            <p className="sm:pr-14">Built by students, for students.</p>
             <button
               type="button"
               aria-label="Back to top"

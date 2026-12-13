@@ -52,7 +52,7 @@ export function AdminLayout() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row">
+    <div className="flex min-h-screen flex-col overflow-x-clip lg:flex-row">
       <aside className="flex flex-col border-b border-line bg-panel lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
         <div className="gdg-bar h-1 w-full shrink-0" />
         <div className="flex items-center justify-between gap-2 border-b border-line/70 px-4 py-4">
@@ -68,7 +68,7 @@ export function AdminLayout() {
           </Badge>
         </div>
 
-        <nav className="flex gap-1 overflow-x-auto px-3 py-3 lg:grid lg:gap-1 lg:overflow-y-auto" aria-label="Admin">
+        <nav className="no-scrollbar flex gap-1 overflow-x-auto px-3 py-3 lg:grid lg:gap-1 lg:overflow-y-auto" aria-label="Admin">
           {items.map((item) => (
             <NavLink
               key={item.to}

@@ -7,7 +7,10 @@ import { cn } from '@/lib/utils';
 const PLACEHOLDER_IDS = new Set(['club-lead', 'tech-lead', 'design-lead', 'outreach-lead']);
 
 const ROSTER_2026_27: TeamMember[] = [
-  { id: 'anirudra-gupta', name: 'Anirudra Gupta', role: 'Secretary', department: '', year: '3rd Year', bio: '', photo: '', linkedin: '', github: '', instagram: '', email: '', order: 1, visible: true },
+  { id: 'devanshu-pal', name: 'Devanshu Pal', role: 'Organizer', department: '', year: '', bio: '', photo: '/organizers/devanshu-pal.jpg', linkedin: '', github: '', instagram: '', email: '', order: 1, visible: true },
+  { id: 'anoop-verma', name: 'Anoop Verma', role: 'President', department: '', year: '', bio: '', photo: '/organizers/anoop-verma.jpg', linkedin: '', github: '', instagram: '', email: '', order: 2, visible: true },
+  { id: 'angel-neema', name: 'Angel Neema', role: 'Vice President', department: '', year: '', bio: '', photo: '/organizers/angel-neema.jpg', linkedin: '', github: '', instagram: '', email: '', order: 3, visible: true },
+  { id: 'anirudra-gupta', name: 'Anirudra Gupta', role: 'Secretary', department: '', year: '3rd Year', bio: '', photo: '', linkedin: '', github: '', instagram: '', email: '', order: 4, visible: true },
   { id: 'aditya-rajpoot', name: 'Aditya Rajpoot', role: 'Design & Graphics Head', department: '', year: '3rd Year', bio: '', photo: '', linkedin: '', github: '', instagram: '', email: '', order: 2, visible: true },
   { id: 'yash-jain', name: 'Yash Jain', role: 'Technical Head', department: '', year: '3rd Year', bio: '', photo: '', linkedin: '', github: '', instagram: '', email: '', order: 3, visible: true },
   { id: 'ashwin-kriplani', name: 'Ashwin Kriplani', role: 'Corporate & PR Head', department: '', year: '3rd Year', bio: '', photo: '', linkedin: '', github: '', instagram: '', email: '', order: 4, visible: true },
@@ -45,7 +48,7 @@ const GROUPS = ['All', 'Heads & Leads', 'Mentors', 'Technical', 'Design & Graphi
 
 function groupOf(role: string): (typeof GROUPS)[number] {
   if (/mentor/i.test(role)) return 'Mentors';
-  if (/secretary|\bhead\b/i.test(role)) return 'Heads & Leads';
+  if (/organizer|president|secretary|\bhead\b/i.test(role)) return 'Heads & Leads';
   if (/tech/i.test(role)) return 'Technical';
   if (/design|graphics/i.test(role)) return 'Design & Graphics';
   if (/corporate|pr/i.test(role)) return 'Corporate & PR';
@@ -72,7 +75,7 @@ export default function Team() {
     group === 'All'
       ? members
       : members.filter((member) =>
-          group === 'Heads & Leads' ? /secretary|\bhead\b/i.test(member.role) : groupOf(member.role) === group,
+          group === 'Heads & Leads' ? /organizer|president|secretary|\bhead\b/i.test(member.role) : groupOf(member.role) === group,
         );
 
   return (
@@ -80,7 +83,7 @@ export default function Team() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-4xl font-bold tracking-tight">Team</h1>
-          <p className="mt-2 max-w-2xl text-sm text-muted">
+          <p className="mt-2 text-sm text-muted">
             GDG on Campus Medicaps Team 2026-27 · {members.length} members running {data.settings.clubName} at {data.settings.campus}.
           </p>
         </div>

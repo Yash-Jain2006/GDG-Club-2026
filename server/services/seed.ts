@@ -113,7 +113,10 @@ export const seedPlanets = (): Planet[] => [
 ];
 
 export const seedTeam = (): TeamMember[] => [
-  { id: 'anirudra-gupta', name: 'Anirudra Gupta', role: 'Secretary', department: '', year: '3rd Year', bio: '', photo: '', linkedin: '', github: '', instagram: '', email: '', order: 1, visible: true },
+  { id: 'devanshu-pal', name: 'Devanshu Pal', role: 'Organizer', department: '', year: '', bio: '', photo: '/organizers/devanshu-pal.jpg', linkedin: '', github: '', instagram: '', email: '', order: 1, visible: true },
+  { id: 'anoop-verma', name: 'Anoop Verma', role: 'President', department: '', year: '', bio: '', photo: '/organizers/anoop-verma.jpg', linkedin: '', github: '', instagram: '', email: '', order: 2, visible: true },
+  { id: 'angel-neema', name: 'Angel Neema', role: 'Vice President', department: '', year: '', bio: '', photo: '/organizers/angel-neema.jpg', linkedin: '', github: '', instagram: '', email: '', order: 3, visible: true },
+  { id: 'anirudra-gupta', name: 'Anirudra Gupta', role: 'Secretary', department: '', year: '3rd Year', bio: '', photo: '', linkedin: '', github: '', instagram: '', email: '', order: 4, visible: true },
   { id: 'aditya-rajpoot', name: 'Aditya Rajpoot', role: 'Design & Graphics Head', department: '', year: '3rd Year', bio: '', photo: '', linkedin: '', github: '', instagram: '', email: '', order: 2, visible: true },
   { id: 'yash-jain', name: 'Yash Jain', role: 'Technical Head', department: '', year: '3rd Year', bio: '', photo: '', linkedin: '', github: '', instagram: '', email: '', order: 3, visible: true },
   { id: 'ashwin-kriplani', name: 'Ashwin Kriplani', role: 'Corporate & PR Head', department: '', year: '3rd Year', bio: '', photo: '', linkedin: '', github: '', instagram: '', email: '', order: 4, visible: true },

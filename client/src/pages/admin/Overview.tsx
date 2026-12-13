@@ -25,10 +25,7 @@ export default function AdminOverview() {
   return (
     <div className="grid gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="eyebrow">Dashboard</p>
-          <h1 className="font-display text-3xl font-bold">Overview</h1>
-        </div>
+        <h1 className="font-display text-3xl font-bold tracking-tight">Overview</h1>
         <Button asChild size="sm">
           <Link to="/admin/events/new">New event</Link>
         </Button>

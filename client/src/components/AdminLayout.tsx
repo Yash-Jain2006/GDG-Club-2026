@@ -53,19 +53,21 @@ export function AdminLayout() {
 
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
-      <aside className="border-b border-line bg-panel lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
+      <aside className="border-b border-line bg-panel lg:w-72 lg:shrink-0 lg:border-b-0 lg:border-r">
         <div className="gdg-bar h-1 w-full" />
-        <div className="flex items-center justify-between gap-3 p-4">
-          <div className="flex items-center gap-3">
-            <img src="/gdg-mark.png" alt="" className="h-7 w-auto" />
-            <div>
-              <p className="font-display text-lg font-bold leading-tight">Club console</p>
-              <p className="eyebrow text-[10px]">GDG on Campus</p>
+        <div className="flex flex-col gap-3 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-3">
+              <img src="/gdg-mark.png" alt="" className="h-7 w-auto shrink-0" />
+              <div className="min-w-0">
+                <p className="whitespace-nowrap font-display text-lg font-bold leading-tight">Club console</p>
+                <p className="eyebrow whitespace-nowrap text-[10px]">GDG on Campus</p>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <Badge variant={admin?.role === 'admin' ? 'default' : 'blue'}>{admin?.role}</Badge>
+            <div className="flex shrink-0 items-center gap-2">
+              <ThemeToggle />
+              <Badge variant={admin?.role === 'admin' ? 'default' : 'blue'}>{admin?.role}</Badge>
+            </div>
           </div>
         </div>
 

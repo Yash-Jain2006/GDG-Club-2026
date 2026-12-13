@@ -194,7 +194,7 @@ export const adminIdSchema = z.coerce.number().int().positive();
 export const lookupSchema = z.object({ email: z.email().max(160).transform((value) => value.toLowerCase()) });
 
 export const loginSchema = z.object({
-  email: z.email().max(160).transform((value) => value.toLowerCase()),
+  email: z.string().trim().min(3).max(160).transform((value) => value.toLowerCase()),
   password: z.string().min(1).max(200),
 });
 

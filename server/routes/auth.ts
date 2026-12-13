@@ -73,6 +73,7 @@ export function createAuthRouter(deps: AuthDeps): Router {
     });
     deps.db.prepare('UPDATE admins SET last_login_at = ? WHERE id = ?').run(Date.now(), row.id);
 
+    res.setHeader('Cache-Control', 'no-store');
     res.json({
       admin: { id: row.id, email: row.email, name: row.name, role: row.role },
       csrfToken: req.session.csrfToken,
@@ -84,6 +85,7 @@ export function createAuthRouter(deps: AuthDeps): Router {
       await destroy(req);
       res.clearCookie(COOKIE_NAME, { path: '/', httpOnly: true, sameSite: 'lax', secure: deps.config.cookieSecure });
     }
+    res.setHeader('Cache-Control', 'no-store');
     res.json({ ok: true });
   });
 

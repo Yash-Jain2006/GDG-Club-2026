@@ -22,13 +22,17 @@ export default function AdminLogin() {
     if (admin) navigate(from, { replace: true });
   }, [admin, from, navigate]);
 
+  useEffect(() => () => setPassword(''), []);
+
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    const submittedPassword = password;
+    setPassword('');
     setBusy(true);
     try {
       const res = await api<{ admin: AdminUser; csrfToken: string }>('/api/auth/login', {
         method: 'POST',
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password: submittedPassword }),
       });
       setCsrfToken(res.csrfToken);
       await refresh();
@@ -53,7 +57,7 @@ export default function AdminLogin() {
         <CardContent>
           <form onSubmit={(event) => void submit(event)} className="grid gap-4">
             <Field label="Email" htmlFor="admin-email">
-              <Input id="admin-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="username" required />
+              <Input id="admin-email" type="text" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="username" required />
             </Field>
             <Field label="Password" htmlFor="admin-password">
               <Input id="admin-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required />

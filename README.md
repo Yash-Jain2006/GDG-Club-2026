@@ -46,17 +46,3 @@ Full-stack web application for **GDG On Campaus Medicaps University (GDG OC MU)*
    ```bash
    npm run dev
    ```
-
-## Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Run Express API (`tsx watch`) and Vite dev server concurrently |
-| `npm run build` | Build client (`dist/client`) and server (`dist/server`) |
-| `npm start` | Start production server (`node dist/server/server/index.js`) |
-| `npm run typecheck` | Typecheck server, shared, tests, and client |
-| `npm test` | Run Vitest suite |
-| `npm run test:e2e` | Run Playwright E2E tests |
-| `npm run admin:create` | Create an admin user via CLI |
-| `npm run backup` | Back up application data |
-| `npm run restore` | Restore application data |

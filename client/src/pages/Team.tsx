@@ -46,15 +46,25 @@ const ROSTER_2026_27: TeamMember[] = [
 
 const GROUPS = ['All', 'Heads & Leads', 'Mentors', 'Technical', 'Design & Graphics', 'Corporate & PR', 'Operations', 'Content & Ideation'] as const;
 
-function groupOf(role: string): (typeof GROUPS)[number] {
-  if (/mentor/i.test(role)) return 'Mentors';
-  if (/organizer|president|secretary|\bhead\b/i.test(role)) return 'Heads & Leads';
-  if (/tech/i.test(role)) return 'Technical';
-  if (/design|graphics/i.test(role)) return 'Design & Graphics';
-  if (/corporate|pr/i.test(role)) return 'Corporate & PR';
-  if (/operations|management/i.test(role)) return 'Operations';
-  if (/content|ideation/i.test(role)) return 'Content & Ideation';
-  return 'All';
+function matchesGroup(role: string, selected: (typeof GROUPS)[number]): boolean {
+  switch (selected) {
+    case 'All':
+      return true;
+    case 'Heads & Leads':
+      return /organizer|president|secretary|\bhead\b/i.test(role);
+    case 'Mentors':
+      return /mentor/i.test(role);
+    case 'Technical':
+      return /tech/i.test(role);
+    case 'Design & Graphics':
+      return /design|graphics/i.test(role);
+    case 'Corporate & PR':
+      return /corporate|\bpr\b/i.test(role);
+    case 'Operations':
+      return /operations|management/i.test(role);
+    case 'Content & Ideation':
+      return /content|ideation/i.test(role);
+  }
 }
 
 function toneOf(role: string): string {
@@ -71,12 +81,7 @@ export default function Team() {
 
   const isSeedPlaceholderOnly = data.team.length > 0 && data.team.every((member) => PLACEHOLDER_IDS.has(member.id));
   const members = data.team.length === 0 || isSeedPlaceholderOnly ? ROSTER_2026_27 : data.team;
-  const visibleMembers =
-    group === 'All'
-      ? members
-      : members.filter((member) =>
-          group === 'Heads & Leads' ? /organizer|president|secretary|\bhead\b/i.test(member.role) : groupOf(member.role) === group,
-        );
+  const visibleMembers = members.filter((member) => matchesGroup(member.role, group));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

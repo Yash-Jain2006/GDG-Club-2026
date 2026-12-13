@@ -14,12 +14,12 @@ export default function AdminOverview() {
   if (loading) return <Skeleton className="h-96 w-full" />;
   if (error || !data) return <p className="text-sm text-g-red-dark">{error}</p>;
 
-  const stats: [string, number, string][] = [
-    ['Events', data.counts.events, `${data.counts.published} published`],
-    ['Classified', data.counts.classified, 'still hiding details'],
-    ['Confirmed', data.counts.confirmed, 'seats taken'],
-    ['Waitlisted', data.counts.waitlisted, 'waiting for a seat'],
-    ['Checked in', data.counts.checkedIn, 'at the door'],
+  const stats: [string, number, string, string][] = [
+    ['Events', data.counts.events, `${data.counts.published} published`, 'bg-g-blue'],
+    ['Classified', data.counts.classified, 'still hiding details', 'bg-g-yellow'],
+    ['Confirmed', data.counts.confirmed, 'seats taken', 'bg-g-green'],
+    ['Waitlisted', data.counts.waitlisted, 'waiting for a seat', 'bg-g-red'],
+    ['Checked in', data.counts.checkedIn, 'at the door', 'bg-g-blue'],
   ];
 
   return (
@@ -32,12 +32,15 @@ export default function AdminOverview() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        {stats.map(([label, value, hint]) => (
-          <Card key={label}>
+        {stats.map(([label, value, hint, dot]) => (
+          <Card key={label} className="transition-transform duration-200 hover:-translate-y-0.5">
             <CardContent className="p-4">
-              <p className="eyebrow text-[10px]">{label}</p>
-              <p className="font-display text-3xl font-bold">{value}</p>
-              <p className="text-xs text-muted">{hint}</p>
+              <p className="eyebrow flex items-center gap-1.5 text-[10px]">
+                <span className={`size-1.5 rounded-full ${dot}`} aria-hidden="true" />
+                {label}
+              </p>
+              <p className="mt-1 font-display text-3xl font-bold tabular-nums">{value}</p>
+              <p className="mt-0.5 text-xs text-muted">{hint}</p>
             </CardContent>
           </Card>
         ))}

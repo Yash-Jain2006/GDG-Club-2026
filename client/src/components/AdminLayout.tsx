@@ -53,32 +53,29 @@ export function AdminLayout() {
 
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
-      <aside className="border-b border-line bg-panel lg:w-72 lg:shrink-0 lg:border-b-0 lg:border-r">
-        <div className="gdg-bar h-1 w-full" />
-        <div className="flex flex-col gap-3 p-4">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-3">
-              <img src="/gdg-mark.png" alt="" className="h-7 w-auto shrink-0" />
-              <div className="min-w-0">
-                <p className="whitespace-nowrap font-display text-lg font-bold leading-tight">Club console</p>
-                <p className="eyebrow whitespace-nowrap text-[10px]">GDG on Campus</p>
-              </div>
-            </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <ThemeToggle />
-              <Badge variant={admin?.role === 'admin' ? 'default' : 'blue'}>{admin?.role}</Badge>
+      <aside className="flex flex-col border-b border-line bg-panel lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
+        <div className="gdg-bar h-1 w-full shrink-0" />
+        <div className="flex items-center justify-between gap-2 border-b border-line/70 px-4 py-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <img src="/gdg-mark.png" alt="" className="h-7 w-auto shrink-0" />
+            <div className="min-w-0">
+              <p className="whitespace-nowrap font-display text-base font-bold leading-tight">Club console</p>
+              <p className="eyebrow whitespace-nowrap text-[10px]">GDG on Campus</p>
             </div>
           </div>
+          <Badge className="shrink-0" variant={admin?.role === 'admin' ? 'default' : 'blue'}>
+            {admin?.role}
+          </Badge>
         </div>
 
-        <nav className="flex gap-1 overflow-x-auto px-4 pb-3 lg:grid lg:px-3 lg:pb-4" aria-label="Admin">
+        <nav className="flex gap-1 overflow-x-auto px-3 py-3 lg:grid lg:gap-1 lg:overflow-y-auto" aria-label="Admin">
           {items.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors [&_svg]:size-4 ${
+                `flex shrink-0 items-center gap-2.5 rounded-xl border px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors [&_svg]:size-4 ${
                   isActive ? 'border-transparent bg-g-blue-soft text-g-blue-dark' : 'border-transparent text-muted hover:bg-panel-2 hover:text-paper'
                 }`
               }
@@ -89,13 +86,16 @@ export function AdminLayout() {
           ))}
         </nav>
 
-        <div className="hidden border-t border-line p-4 lg:grid lg:gap-3">
-          <div className="grid gap-0.5">
-            <p className="truncate text-sm font-medium">{admin?.name}</p>
-            <p className="truncate text-xs text-muted">{admin?.email}</p>
+        <div className="mt-auto hidden border-t border-line p-4 lg:grid lg:gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="truncate text-sm font-medium">{admin?.name}</p>
+              <p className="truncate text-xs text-muted">{admin?.email}</p>
+            </div>
+            <ThemeToggle />
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button asChild size="sm" variant="outline">
+          <div className="flex items-center gap-2">
+            <Button asChild size="sm" variant="outline" className="flex-1">
               <Link to="/">
                 <ExternalLink /> Site
               </Link>
@@ -109,6 +109,7 @@ export function AdminLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-center justify-end gap-2 border-b border-line px-4 py-2 lg:hidden">
+          <ThemeToggle />
           <Button asChild size="sm" variant="outline">
             <Link to="/">Site</Link>
           </Button>

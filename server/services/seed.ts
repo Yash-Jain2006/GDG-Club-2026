@@ -184,7 +184,7 @@ export const seedSettings = (): Settings[] => [
     about:
       'Google Developer Groups on Campus Medicaps University is a thriving community of tech enthusiasts, driven by a shared passion for technology and innovation. We organize hackathons, collaborative projects, and expert-led technical sessions that bridge the gap between theory and practical application. We provide valuable resources, mentorship, and a collaborative platform for growth.\n\nJoin us to enhance your skills, learn from industry leaders, and contribute to shaping the future of technology.',
     logo: '',
-    contactEmail: '',
+    contactEmail: 'noreply@gdg.community.dev',
     joinLink: '',
     socials: [],
     showTeam: true,

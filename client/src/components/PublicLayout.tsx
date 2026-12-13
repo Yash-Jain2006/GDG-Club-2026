@@ -241,17 +241,17 @@ export function PublicLayout() {
             <p className="eyebrow">Contact</p>
             <a
               className="flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-g-blue-dark"
-              href={`mailto:${settings.contactEmail || 'gdg@medicaps.ac.in'}`}
+              href={`mailto:${settings.contactEmail || 'noreply@gdg.community.dev'}`}
             >
               <Mail className="size-4 shrink-0 text-g-blue" />
-              <span>{settings.contactEmail || 'gdg@medicaps.ac.in'}</span>
+              <span>{settings.contactEmail || 'noreply@gdg.community.dev'}</span>
             </a>
             <a
               className="flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-g-blue-dark"
-              href="tel:+919876543210"
+              href="tel:+918770862204"
             >
               <Phone className="size-4 shrink-0 text-g-green" />
-              <span>+91 98765 43210</span>
+              <span>+91 87708 62204</span>
             </a>
             <div className="flex items-start gap-2.5 text-sm text-muted">
               <MapPin className="mt-0.5 size-4 shrink-0 text-g-red" />

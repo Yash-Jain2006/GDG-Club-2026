@@ -5,6 +5,8 @@ dist/
 
 # Local runtime data & environment
 data/
+.wrangler/
+.dev.vars
 .env
 .env.*
 !.env.example

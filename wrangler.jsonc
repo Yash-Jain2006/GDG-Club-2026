@@ -27,12 +27,6 @@
 			"database_name": "gdg-club-2026",
 			"database_id": "c4faab0a-33f8-4243-9827-1596ca9f8608",
 			"migrations_dir": "migrations"
-		},
-		{
-			"binding": "gdg_club_2026",
-			"database_name": "gdg-club-2026",
-			"database_id": "c4faab0a-33f8-4243-9827-1596ca9f8608",
-			"remote": true
 		}
 	]
 }

@@ -9,7 +9,7 @@ Full-stack web application for **GDG On Campaus Medicaps University (GDG OC MU)*
 │   ├── public/      # Static assets (logos, favicon, theme script)
 │   └── src/
 │       ├── components/  # UI, layout, 3D solar scene, forms
-│       ├── lib/         # API client, formatting, hooks, utilities
+│       ├── lib/         # API client, formatting, hooks, utilities, x
 │       └── pages/       # Public & admin routes
 ├── server/          # Express API & SSR/static server
 │   ├── cli/         # Admin creation, backup, and restore CLIs
